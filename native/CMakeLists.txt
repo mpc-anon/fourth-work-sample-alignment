@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.15)
+project(multi_party_alignment LANGUAGES CXX)
+add_subdirectory(/opt/align-volepsi volepsi)
+add_executable(align_native align.cpp)
+target_link_libraries(align_native PRIVATE volePSI)
+target_compile_options(align_native PRIVATE -O3 -Wall -Wextra)

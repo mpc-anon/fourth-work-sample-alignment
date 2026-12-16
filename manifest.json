@@ -1,0 +1,43 @@
+{
+  "status": "native-build-and-experiments-pending",
+  "reference_commits": {
+    "three-party-sample-alignment": "5ccb2ea",
+    "PUPSI": "cb28f29"
+  },
+  "backend": "literal-real-crypto",
+  "output_reconstruction": "GMW-isZero-v1",
+  "native_experiments_verified": false,
+  "volepsi": {
+    "repository": "https://github.com/Visa-Research/volepsi",
+    "commit": "ec76012ed516e25d3f460af9b8680e1140a5d491"
+  },
+  "libOTe": {
+    "repository": "https://github.com/osu-crypto/libOTe",
+    "commit": "d0e499206d1d4d16c6b4ca6c0e712490e0632f80"
+  },
+  "cryptoTools": {
+    "commit": "0cf6986873e2b83966d5110398dca99172d63c20"
+  },
+  "coproto": {
+    "commit": "4ac8bd7b900b75d37dca273828103a28bfb1ae91"
+  },
+  "sparsehash": {
+    "repository": "https://github.com/sparsehash/sparsehash-c11",
+    "commit": "0c748d9528c06f8360b0edf6766d0f64a5f48034"
+  },
+  "base_image": "ghcr.io/qqqqyyy/fastupsi@sha256:47610af00af65d354f8523305ab8bb61649d53bece2fcc7b989ce9c2f94da586",
+  "archives": {
+    "sparsehash.tar": "19ceed6551403bc0ea07eb345334aad3bd34c0ae4f09a6aac67bc2625453cef2",
+    "volepsi.tar": "4dbb27a781b6228dfe2a8776c607c55738c5d168665ab33ab470e1957e3bae1e"
+  },
+  "adaptations": [
+    "VOLE interface member/configure compatibility",
+    "native Silent OT genBaseCors setup for GMW",
+    "independent worker PRGs for the parallel randomized Baxos solve"
+  ],
+  "primary_specification": {
+    "filename": "main.tex",
+    "sha256": "ae489465c7eb339a8accd0ee7e677003fe06119ded95d2f9e9b3af0f5cf6ff03",
+    "language": "English"
+  }
+}

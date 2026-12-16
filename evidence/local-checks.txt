@@ -1,0 +1,13 @@
+test_invalid (test_datasets.DatasetTests.test_invalid) ... ok
+test_known_partial (test_datasets.DatasetTests.test_known_partial) ... ok
+test_partition_identity (test_datasets.DatasetTests.test_partition_identity) ... ok
+test_reproducible (test_datasets.DatasetTests.test_reproducible) ... ok
+test_chunking (test_native.NativeTests.test_chunking) ... skipped 'native binary unavailable'
+test_multi_party_boundaries (test_native.NativeTests.test_multi_party_boundaries) ... skipped 'native binary unavailable'
+test_combined_zero_has_cancellation_error (test_privacy_regression.PrivacyRegression.test_combined_zero_has_cancellation_error) ... ok
+test_raw_sender_shares_reveal_predicates (test_privacy_regression.PrivacyRegression.test_raw_sender_shares_reveal_predicates) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.028s
+
+OK (skipped=2)
