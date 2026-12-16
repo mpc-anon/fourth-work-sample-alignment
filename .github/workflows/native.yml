@@ -1,4 +1,4 @@
-name: Native protocol and pilot experiments
+name: Native protocol optimization experiments
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
@@ -58,11 +58,11 @@ jobs:
           mkdir -p results
           set -o pipefail
           docker run --rm -v "$PWD/results:/results" -e ALIGN_TEST_RECORDS=/results/correctness fourth-align:research -m unittest discover -s tests -v 2>&1 | tee results/native-tests.log
-      - name: Repeated multi-party pilot measurements
-        run: docker run --rm -v "$PWD/results:/results" fourth-align:research -m alignbench.suite --output /results/pilot --parties 3 4 5 --sizes 16 64 256 --repetitions 3
+      - name: Matched-input randomized-order optimization experiments
+        run: docker run --rm -v "$PWD/results:/results" fourth-align:research -m alignbench.ablation --output /results/optimization --parties 3 5 8 --sizes 64 256 1024 --repetitions 5
       - name: Preserve execution evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: native-execution-evidence
+          name: optimized-execution-evidence
           path: results/
