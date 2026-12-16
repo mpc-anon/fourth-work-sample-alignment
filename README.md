@@ -16,6 +16,8 @@ Use Docker Desktop with the Linux backend, or Docker Engine on Linux.
 The dependency source archives are included and the base image is pinned.
 
 ```sh
+git clone https://github.com/mpc-anon/fourth-work-sample-alignment.git
+cd fourth-work-sample-alignment
 docker build -t fourth-align:research .
 docker run --rm fourth-align:research -m unittest discover -s tests -v
 mkdir -p results
@@ -93,9 +95,11 @@ The manuscript and identifying author information are not included.
 
 ## Validation and scope
 
-[Validation status](docs/VALIDATION_STATUS.md) distinguishes executed checks
-from pending native tests. CI builds the Docker image, runs genuine native
-cryptography and records exact-output checks. Passing output tests is not a
+[Recorded results](docs/RESULTS.md) contain 110 verified native executions:
+56 boundary/chunking cases and 54 repeated pilot measurements. All eight test
+methods passed without skips; all outputs were exact and traffic balanced.
+[Validation status](docs/VALIDATION_STATUS.md) describes scope and limits. CI
+builds the Docker image and runs genuine native cryptography. Passing output tests is not a
 privacy proof. No timing results are fabricated or copied from references.
 
 The intended analysis is static semi-honest, with no corruption set containing

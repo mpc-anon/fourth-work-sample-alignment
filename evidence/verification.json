@@ -1,0 +1,997 @@
+{
+  "verified_runs": 110,
+  "all_outputs_exact": true,
+  "all_traffic_balanced": true,
+  "records": [
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\correctness\\boundaries\\3-all_empty-difference\\result.json",
+      "parties": 3,
+      "size": 8,
+      "mode": "difference",
+      "seconds": 0.000593924,
+      "sent_bytes": 872,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\correctness\\boundaries\\3-all_empty-intersection\\result.json",
+      "parties": 3,
+      "size": 8,
+      "mode": "intersection",
+      "seconds": 0.000596923,
+      "sent_bytes": 872,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\correctness\\boundaries\\3-disjoint-difference\\result.json",
+      "parties": 3,
+      "size": 8,
+      "mode": "difference",
+      "seconds": 0.052648532,
+      "sent_bytes": 771871,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\correctness\\boundaries\\3-disjoint-intersection\\result.json",
+      "parties": 3,
+      "size": 8,
+      "mode": "intersection",
+      "seconds": 0.031348682,
+      "sent_bytes": 688842,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\correctness\\boundaries\\3-empty_first-difference\\result.json",
+      "parties": 3,
+      "size": 8,
+      "mode": "difference",
+      "seconds": 0.000504392,
+      "sent_bytes": 872,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\correctness\\boundaries\\3-empty_first-intersection\\result.json",
+      "parties": 3,
+      "size": 8,
+      "mode": "intersection",
+      "seconds": 0.000467433,
+      "sent_bytes": 872,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\correctness\\boundaries\\3-empty_last-difference\\result.json",
+      "parties": 3,
+      "size": 8,
+      "mode": "difference",
+      "seconds": 0.051767381,
+      "sent_bytes": 770207,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\correctness\\boundaries\\3-empty_last-intersection\\result.json",
+      "parties": 3,
+      "size": 8,
+      "mode": "intersection",
+      "seconds": 0.030886938,
+      "sent_bytes": 687178,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\correctness\\boundaries\\3-empty_pivot-difference\\result.json",
+      "parties": 3,
+      "size": 8,
+      "mode": "difference",
+      "seconds": 0.052027644,
+      "sent_bytes": 770207,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\correctness\\boundaries\\3-empty_pivot-intersection\\result.json",
+      "parties": 3,
+      "size": 8,
+      "mode": "intersection",
+      "seconds": 0.031247549,
+      "sent_bytes": 687178,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\correctness\\boundaries\\3-identical-difference\\result.json",
+      "parties": 3,
+      "size": 8,
+      "mode": "difference",
+      "seconds": 0.05266069,
+      "sent_bytes": 771871,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\correctness\\boundaries\\3-identical-intersection\\result.json",
+      "parties": 3,
+      "size": 8,
+      "mode": "intersection",
+      "seconds": 0.031858569,
+      "sent_bytes": 688842,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\correctness\\boundaries\\3-no_common_prefix-difference\\result.json",
+      "parties": 3,
+      "size": 8,
+      "mode": "difference",
+      "seconds": 0.054863391,
+      "sent_bytes": 771871,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\correctness\\boundaries\\3-no_common_prefix-intersection\\result.json",
+      "parties": 3,
+      "size": 8,
+      "mode": "intersection",
+      "seconds": 0.033596701,
+      "sent_bytes": 688842,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\correctness\\boundaries\\3-partial-difference\\result.json",
+      "parties": 3,
+      "size": 8,
+      "mode": "difference",
+      "seconds": 0.052976173,
+      "sent_bytes": 771871,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\correctness\\boundaries\\3-partial-intersection\\result.json",
+      "parties": 3,
+      "size": 8,
+      "mode": "intersection",
+      "seconds": 0.029958361,
+      "sent_bytes": 688842,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\correctness\\boundaries\\3-unequal-difference\\result.json",
+      "parties": 3,
+      "size": 8,
+      "mode": "difference",
+      "seconds": 0.054718191,
+      "sent_bytes": 768303,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\correctness\\boundaries\\3-unequal-intersection\\result.json",
+      "parties": 3,
+      "size": 8,
+      "mode": "intersection",
+      "seconds": 0.032286584,
+      "sent_bytes": 685274,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\correctness\\boundaries\\4-all_empty-difference\\result.json",
+      "parties": 4,
+      "size": 8,
+      "mode": "difference",
+      "seconds": 0.000881963,
+      "sent_bytes": 1720,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\correctness\\boundaries\\4-all_empty-intersection\\result.json",
+      "parties": 4,
+      "size": 8,
+      "mode": "intersection",
+      "seconds": 0.000876809,
+      "sent_bytes": 1720,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\correctness\\boundaries\\4-disjoint-difference\\result.json",
+      "parties": 4,
+      "size": 8,
+      "mode": "difference",
+      "seconds": 0.055416657,
+      "sent_bytes": 772719,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\correctness\\boundaries\\4-disjoint-intersection\\result.json",
+      "parties": 4,
+      "size": 8,
+      "mode": "intersection",
+      "seconds": 0.034393134,
+      "sent_bytes": 689690,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\correctness\\boundaries\\4-empty_first-difference\\result.json",
+      "parties": 4,
+      "size": 8,
+      "mode": "difference",
+      "seconds": 0.000955414,
+      "sent_bytes": 1720,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\correctness\\boundaries\\4-empty_first-intersection\\result.json",
+      "parties": 4,
+      "size": 8,
+      "mode": "intersection",
+      "seconds": 0.001023197,
+      "sent_bytes": 1720,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\correctness\\boundaries\\4-empty_last-difference\\result.json",
+      "parties": 4,
+      "size": 8,
+      "mode": "difference",
+      "seconds": 0.05729078,
+      "sent_bytes": 771055,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\correctness\\boundaries\\4-empty_last-intersection\\result.json",
+      "parties": 4,
+      "size": 8,
+      "mode": "intersection",
+      "seconds": 0.032356505,
+      "sent_bytes": 688026,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\correctness\\boundaries\\4-empty_pivot-difference\\result.json",
+      "parties": 4,
+      "size": 8,
+      "mode": "difference",
+      "seconds": 0.05556395,
+      "sent_bytes": 771055,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\correctness\\boundaries\\4-empty_pivot-intersection\\result.json",
+      "parties": 4,
+      "size": 8,
+      "mode": "intersection",
+      "seconds": 0.032702855,
+      "sent_bytes": 688026,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\correctness\\boundaries\\4-identical-difference\\result.json",
+      "parties": 4,
+      "size": 8,
+      "mode": "difference",
+      "seconds": 0.057118019,
+      "sent_bytes": 772719,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\correctness\\boundaries\\4-identical-intersection\\result.json",
+      "parties": 4,
+      "size": 8,
+      "mode": "intersection",
+      "seconds": 0.032745273,
+      "sent_bytes": 689690,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\correctness\\boundaries\\4-no_common_prefix-difference\\result.json",
+      "parties": 4,
+      "size": 8,
+      "mode": "difference",
+      "seconds": 0.05517807,
+      "sent_bytes": 772719,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\correctness\\boundaries\\4-no_common_prefix-intersection\\result.json",
+      "parties": 4,
+      "size": 8,
+      "mode": "intersection",
+      "seconds": 0.032295974,
+      "sent_bytes": 689690,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\correctness\\boundaries\\4-partial-difference\\result.json",
+      "parties": 4,
+      "size": 8,
+      "mode": "difference",
+      "seconds": 0.054579631,
+      "sent_bytes": 772719,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\correctness\\boundaries\\4-partial-intersection\\result.json",
+      "parties": 4,
+      "size": 8,
+      "mode": "intersection",
+      "seconds": 0.033154966,
+      "sent_bytes": 689690,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\correctness\\boundaries\\4-unequal-difference\\result.json",
+      "parties": 4,
+      "size": 8,
+      "mode": "difference",
+      "seconds": 0.055977065,
+      "sent_bytes": 769071,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\correctness\\boundaries\\4-unequal-intersection\\result.json",
+      "parties": 4,
+      "size": 8,
+      "mode": "intersection",
+      "seconds": 0.034388232,
+      "sent_bytes": 686042,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\correctness\\boundaries\\5-all_empty-difference\\result.json",
+      "parties": 5,
+      "size": 8,
+      "mode": "difference",
+      "seconds": 0.001284938,
+      "sent_bytes": 2568,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\correctness\\boundaries\\5-all_empty-intersection\\result.json",
+      "parties": 5,
+      "size": 8,
+      "mode": "intersection",
+      "seconds": 0.001149148,
+      "sent_bytes": 2568,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\correctness\\boundaries\\5-disjoint-difference\\result.json",
+      "parties": 5,
+      "size": 8,
+      "mode": "difference",
+      "seconds": 0.054774086,
+      "sent_bytes": 773567,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\correctness\\boundaries\\5-disjoint-intersection\\result.json",
+      "parties": 5,
+      "size": 8,
+      "mode": "intersection",
+      "seconds": 0.034919674,
+      "sent_bytes": 690538,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\correctness\\boundaries\\5-empty_first-difference\\result.json",
+      "parties": 5,
+      "size": 8,
+      "mode": "difference",
+      "seconds": 0.001340891,
+      "sent_bytes": 2568,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\correctness\\boundaries\\5-empty_first-intersection\\result.json",
+      "parties": 5,
+      "size": 8,
+      "mode": "intersection",
+      "seconds": 0.001205599,
+      "sent_bytes": 2568,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\correctness\\boundaries\\5-empty_last-difference\\result.json",
+      "parties": 5,
+      "size": 8,
+      "mode": "difference",
+      "seconds": 0.054149912,
+      "sent_bytes": 771903,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\correctness\\boundaries\\5-empty_last-intersection\\result.json",
+      "parties": 5,
+      "size": 8,
+      "mode": "intersection",
+      "seconds": 0.032836641,
+      "sent_bytes": 688874,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\correctness\\boundaries\\5-empty_pivot-difference\\result.json",
+      "parties": 5,
+      "size": 8,
+      "mode": "difference",
+      "seconds": 0.05675495,
+      "sent_bytes": 771903,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\correctness\\boundaries\\5-empty_pivot-intersection\\result.json",
+      "parties": 5,
+      "size": 8,
+      "mode": "intersection",
+      "seconds": 0.032977034,
+      "sent_bytes": 688874,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\correctness\\boundaries\\5-identical-difference\\result.json",
+      "parties": 5,
+      "size": 8,
+      "mode": "difference",
+      "seconds": 0.054416545,
+      "sent_bytes": 773567,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\correctness\\boundaries\\5-identical-intersection\\result.json",
+      "parties": 5,
+      "size": 8,
+      "mode": "intersection",
+      "seconds": 0.0331472,
+      "sent_bytes": 690538,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\correctness\\boundaries\\5-no_common_prefix-difference\\result.json",
+      "parties": 5,
+      "size": 8,
+      "mode": "difference",
+      "seconds": 0.059629591,
+      "sent_bytes": 773567,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\correctness\\boundaries\\5-no_common_prefix-intersection\\result.json",
+      "parties": 5,
+      "size": 8,
+      "mode": "intersection",
+      "seconds": 0.034968511,
+      "sent_bytes": 690538,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\correctness\\boundaries\\5-partial-difference\\result.json",
+      "parties": 5,
+      "size": 8,
+      "mode": "difference",
+      "seconds": 0.055591602,
+      "sent_bytes": 773567,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\correctness\\boundaries\\5-partial-intersection\\result.json",
+      "parties": 5,
+      "size": 8,
+      "mode": "intersection",
+      "seconds": 0.03337215,
+      "sent_bytes": 690538,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\correctness\\boundaries\\5-unequal-difference\\result.json",
+      "parties": 5,
+      "size": 8,
+      "mode": "difference",
+      "seconds": 0.055519742,
+      "sent_bytes": 769279,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\correctness\\boundaries\\5-unequal-intersection\\result.json",
+      "parties": 5,
+      "size": 8,
+      "mode": "intersection",
+      "seconds": 0.034676894,
+      "sent_bytes": 686250,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\correctness\\chunking\\difference\\result.json",
+      "parties": 4,
+      "size": 17,
+      "mode": "difference",
+      "seconds": 0.247050046,
+      "sent_bytes": 10496449,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\correctness\\chunking\\intersection\\result.json",
+      "parties": 4,
+      "size": 17,
+      "mode": "intersection",
+      "seconds": 0.2224808,
+      "sent_bytes": 10413420,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\pilot\\m3_n16_partial_difference_0\\result.json",
+      "parties": 3,
+      "size": 16,
+      "mode": "difference",
+      "seconds": 0.053531739,
+      "sent_bytes": 782048,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\pilot\\m3_n16_partial_difference_1\\result.json",
+      "parties": 3,
+      "size": 16,
+      "mode": "difference",
+      "seconds": 0.054068925,
+      "sent_bytes": 782048,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\pilot\\m3_n16_partial_difference_2\\result.json",
+      "parties": 3,
+      "size": 16,
+      "mode": "difference",
+      "seconds": 0.058355575,
+      "sent_bytes": 782048,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\pilot\\m3_n16_partial_intersection_0\\result.json",
+      "parties": 3,
+      "size": 16,
+      "mode": "intersection",
+      "seconds": 0.033096852,
+      "sent_bytes": 699019,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\pilot\\m3_n16_partial_intersection_1\\result.json",
+      "parties": 3,
+      "size": 16,
+      "mode": "intersection",
+      "seconds": 0.030626648,
+      "sent_bytes": 699019,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\pilot\\m3_n16_partial_intersection_2\\result.json",
+      "parties": 3,
+      "size": 16,
+      "mode": "intersection",
+      "seconds": 0.031272754,
+      "sent_bytes": 699019,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\pilot\\m3_n256_partial_difference_0\\result.json",
+      "parties": 3,
+      "size": 256,
+      "mode": "difference",
+      "seconds": 0.090840713,
+      "sent_bytes": 3645806,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\pilot\\m3_n256_partial_difference_1\\result.json",
+      "parties": 3,
+      "size": 256,
+      "mode": "difference",
+      "seconds": 0.090557174,
+      "sent_bytes": 3645806,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\pilot\\m3_n256_partial_difference_2\\result.json",
+      "parties": 3,
+      "size": 256,
+      "mode": "difference",
+      "seconds": 0.088039317,
+      "sent_bytes": 3645806,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\pilot\\m3_n256_partial_intersection_0\\result.json",
+      "parties": 3,
+      "size": 256,
+      "mode": "intersection",
+      "seconds": 0.061305343,
+      "sent_bytes": 3547481,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\pilot\\m3_n256_partial_intersection_1\\result.json",
+      "parties": 3,
+      "size": 256,
+      "mode": "intersection",
+      "seconds": 0.063675317,
+      "sent_bytes": 3547481,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\pilot\\m3_n256_partial_intersection_2\\result.json",
+      "parties": 3,
+      "size": 256,
+      "mode": "intersection",
+      "seconds": 0.063864258,
+      "sent_bytes": 3547481,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\pilot\\m3_n64_partial_difference_0\\result.json",
+      "parties": 3,
+      "size": 64,
+      "mode": "difference",
+      "seconds": 0.055801571,
+      "sent_bytes": 946150,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\pilot\\m3_n64_partial_difference_1\\result.json",
+      "parties": 3,
+      "size": 64,
+      "mode": "difference",
+      "seconds": 0.055180301,
+      "sent_bytes": 946150,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\pilot\\m3_n64_partial_difference_2\\result.json",
+      "parties": 3,
+      "size": 64,
+      "mode": "difference",
+      "seconds": 0.053702655,
+      "sent_bytes": 946150,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\pilot\\m3_n64_partial_intersection_0\\result.json",
+      "parties": 3,
+      "size": 64,
+      "mode": "intersection",
+      "seconds": 0.033995741,
+      "sent_bytes": 863121,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\pilot\\m3_n64_partial_intersection_1\\result.json",
+      "parties": 3,
+      "size": 64,
+      "mode": "intersection",
+      "seconds": 0.034544831,
+      "sent_bytes": 863121,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\pilot\\m3_n64_partial_intersection_2\\result.json",
+      "parties": 3,
+      "size": 64,
+      "mode": "intersection",
+      "seconds": 0.034193219,
+      "sent_bytes": 863121,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\pilot\\m4_n16_partial_difference_0\\result.json",
+      "parties": 4,
+      "size": 16,
+      "mode": "difference",
+      "seconds": 0.052305919,
+      "sent_bytes": 783184,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\pilot\\m4_n16_partial_difference_1\\result.json",
+      "parties": 4,
+      "size": 16,
+      "mode": "difference",
+      "seconds": 0.054155126,
+      "sent_bytes": 783184,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\pilot\\m4_n16_partial_difference_2\\result.json",
+      "parties": 4,
+      "size": 16,
+      "mode": "difference",
+      "seconds": 0.053879678,
+      "sent_bytes": 783184,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\pilot\\m4_n16_partial_intersection_0\\result.json",
+      "parties": 4,
+      "size": 16,
+      "mode": "intersection",
+      "seconds": 0.031561521,
+      "sent_bytes": 700155,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\pilot\\m4_n16_partial_intersection_1\\result.json",
+      "parties": 4,
+      "size": 16,
+      "mode": "intersection",
+      "seconds": 0.033236096,
+      "sent_bytes": 700155,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\pilot\\m4_n16_partial_intersection_2\\result.json",
+      "parties": 4,
+      "size": 16,
+      "mode": "intersection",
+      "seconds": 0.031723396,
+      "sent_bytes": 700155,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\pilot\\m4_n256_partial_difference_0\\result.json",
+      "parties": 4,
+      "size": 256,
+      "mode": "difference",
+      "seconds": 0.095477451,
+      "sent_bytes": 3652910,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\pilot\\m4_n256_partial_difference_1\\result.json",
+      "parties": 4,
+      "size": 256,
+      "mode": "difference",
+      "seconds": 0.093989883,
+      "sent_bytes": 3652910,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\pilot\\m4_n256_partial_difference_2\\result.json",
+      "parties": 4,
+      "size": 256,
+      "mode": "difference",
+      "seconds": 0.094608518,
+      "sent_bytes": 3652910,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\pilot\\m4_n256_partial_intersection_0\\result.json",
+      "parties": 4,
+      "size": 256,
+      "mode": "intersection",
+      "seconds": 0.066212823,
+      "sent_bytes": 3554585,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\pilot\\m4_n256_partial_intersection_1\\result.json",
+      "parties": 4,
+      "size": 256,
+      "mode": "intersection",
+      "seconds": 0.068631439,
+      "sent_bytes": 3554585,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\pilot\\m4_n256_partial_intersection_2\\result.json",
+      "parties": 4,
+      "size": 256,
+      "mode": "intersection",
+      "seconds": 0.065213062,
+      "sent_bytes": 3554585,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\pilot\\m4_n64_partial_difference_0\\result.json",
+      "parties": 4,
+      "size": 64,
+      "mode": "difference",
+      "seconds": 0.055968252,
+      "sent_bytes": 948662,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\pilot\\m4_n64_partial_difference_1\\result.json",
+      "parties": 4,
+      "size": 64,
+      "mode": "difference",
+      "seconds": 0.0578826,
+      "sent_bytes": 948662,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\pilot\\m4_n64_partial_difference_2\\result.json",
+      "parties": 4,
+      "size": 64,
+      "mode": "difference",
+      "seconds": 0.05871577,
+      "sent_bytes": 948662,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\pilot\\m4_n64_partial_intersection_0\\result.json",
+      "parties": 4,
+      "size": 64,
+      "mode": "intersection",
+      "seconds": 0.033980788,
+      "sent_bytes": 865633,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\pilot\\m4_n64_partial_intersection_1\\result.json",
+      "parties": 4,
+      "size": 64,
+      "mode": "intersection",
+      "seconds": 0.03425364,
+      "sent_bytes": 865633,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\pilot\\m4_n64_partial_intersection_2\\result.json",
+      "parties": 4,
+      "size": 64,
+      "mode": "intersection",
+      "seconds": 0.03294086,
+      "sent_bytes": 865633,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\pilot\\m5_n16_partial_difference_0\\result.json",
+      "parties": 5,
+      "size": 16,
+      "mode": "difference",
+      "seconds": 0.060446276,
+      "sent_bytes": 784320,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\pilot\\m5_n16_partial_difference_1\\result.json",
+      "parties": 5,
+      "size": 16,
+      "mode": "difference",
+      "seconds": 0.089480106,
+      "sent_bytes": 784320,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\pilot\\m5_n16_partial_difference_2\\result.json",
+      "parties": 5,
+      "size": 16,
+      "mode": "difference",
+      "seconds": 0.055898701,
+      "sent_bytes": 784320,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\pilot\\m5_n16_partial_intersection_0\\result.json",
+      "parties": 5,
+      "size": 16,
+      "mode": "intersection",
+      "seconds": 0.035590331,
+      "sent_bytes": 701291,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\pilot\\m5_n16_partial_intersection_1\\result.json",
+      "parties": 5,
+      "size": 16,
+      "mode": "intersection",
+      "seconds": 0.033047243,
+      "sent_bytes": 701291,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\pilot\\m5_n16_partial_intersection_2\\result.json",
+      "parties": 5,
+      "size": 16,
+      "mode": "intersection",
+      "seconds": 0.034937395,
+      "sent_bytes": 701291,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\pilot\\m5_n256_partial_difference_0\\result.json",
+      "parties": 5,
+      "size": 256,
+      "mode": "difference",
+      "seconds": 0.094219691,
+      "sent_bytes": 3660014,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\pilot\\m5_n256_partial_difference_1\\result.json",
+      "parties": 5,
+      "size": 256,
+      "mode": "difference",
+      "seconds": 0.088731618,
+      "sent_bytes": 3660014,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\pilot\\m5_n256_partial_difference_2\\result.json",
+      "parties": 5,
+      "size": 256,
+      "mode": "difference",
+      "seconds": 0.092231404,
+      "sent_bytes": 3660014,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\pilot\\m5_n256_partial_intersection_0\\result.json",
+      "parties": 5,
+      "size": 256,
+      "mode": "intersection",
+      "seconds": 0.067796446,
+      "sent_bytes": 3561689,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\pilot\\m5_n256_partial_intersection_1\\result.json",
+      "parties": 5,
+      "size": 256,
+      "mode": "intersection",
+      "seconds": 0.066732779,
+      "sent_bytes": 3561689,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\pilot\\m5_n256_partial_intersection_2\\result.json",
+      "parties": 5,
+      "size": 256,
+      "mode": "intersection",
+      "seconds": 0.068828316,
+      "sent_bytes": 3561689,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\pilot\\m5_n64_partial_difference_0\\result.json",
+      "parties": 5,
+      "size": 64,
+      "mode": "difference",
+      "seconds": 0.054992371,
+      "sent_bytes": 951174,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\pilot\\m5_n64_partial_difference_1\\result.json",
+      "parties": 5,
+      "size": 64,
+      "mode": "difference",
+      "seconds": 0.057806775,
+      "sent_bytes": 951174,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\pilot\\m5_n64_partial_difference_2\\result.json",
+      "parties": 5,
+      "size": 64,
+      "mode": "difference",
+      "seconds": 0.058397438,
+      "sent_bytes": 951174,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\pilot\\m5_n64_partial_intersection_0\\result.json",
+      "parties": 5,
+      "size": 64,
+      "mode": "intersection",
+      "seconds": 0.034496682,
+      "sent_bytes": 868145,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\pilot\\m5_n64_partial_intersection_1\\result.json",
+      "parties": 5,
+      "size": 64,
+      "mode": "intersection",
+      "seconds": 0.034413403,
+      "sent_bytes": 868145,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    },
+    {
+      "path": "outputs\\fourth-work-alignment\\evidence\\native-20261216\\pilot\\m5_n64_partial_intersection_2\\result.json",
+      "parties": 5,
+      "size": 64,
+      "mode": "intersection",
+      "seconds": 0.035596921,
+      "sent_bytes": 868145,
+      "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+    }
+  ]
+}

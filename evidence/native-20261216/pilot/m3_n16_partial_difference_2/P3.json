@@ -1,0 +1,1 @@
+{"role":3,"mode":"difference","core_seconds":0.058298863,"total_seconds":0.059680602,"sent_bytes":64166,"received_bytes":329713,"peak_rss_kib":25264,"program_entries":256,"opprf_calls":1,"okvs_vector_bytes":0,"phases":{"connect":0.001377612,"correlated_okvs":8e-08,"label_bopprf":4.31e-07,"last_bssPMT":0.035479864,"last_ROT":0.003964974,"secure_reconstruction":6.9815e-05}}

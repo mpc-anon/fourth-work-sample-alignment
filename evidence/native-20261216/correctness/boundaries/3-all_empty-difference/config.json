@@ -1,0 +1,30 @@
+{
+  "parties": 3,
+  "sizes": [
+    0,
+    0,
+    0
+  ],
+  "nominal_size": 8,
+  "seed": 3,
+  "mode": "difference",
+  "case": "all_empty",
+  "threads": 2,
+  "cap": 262144,
+  "backend": "literal-batched-real-crypto",
+  "reconstruction": "GMW-isZero-v1",
+  "computational_bits": 128,
+  "field_bits": 128,
+  "primitive_ssp": 40,
+  "crypto_randomness": "OS entropy",
+  "network": "unshaped localhost TCP",
+  "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb",
+  "source_sha256": {},
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "input_sha256": {
+    "P1": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "P2": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "P3": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "accounting": "full fresh execution including base OTs; core excludes connection setup; no ideal oracles"
+}

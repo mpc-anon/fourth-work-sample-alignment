@@ -5,3 +5,5 @@
 *.yml text eol=lf
 Dockerfile text eol=lf
 *.tar binary
+CMakeLists.txt text eol=lf
+evidence/** -text

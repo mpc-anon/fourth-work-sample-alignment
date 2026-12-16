@@ -1,0 +1,17 @@
+{
+  "run_url": "https://github.com/mpc-anon/fourth-work-sample-alignment/actions/runs/49738763929",
+  "run_id": 49738763929,
+  "source_commit": "a3fe620c1dd12e64e40a4338dbf68490ab116aa3",
+  "artifact_id": 16971516069,
+  "artifact_digest": "sha256:a2be4f13578a521a876da31e548dcfda7e26700d0783155eaee2fd2342fbadd8",
+  "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb",
+  "native_runs": 110,
+  "boundary_and_chunking_runs": 56,
+  "pilot_runs": 54,
+  "all_outputs_exact": true,
+  "all_traffic_balanced": true,
+  "network": "unshaped localhost TCP",
+  "threads_requested_per_role": 2,
+  "cpu_model": "not recorded",
+  "recorded_platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39"
+}

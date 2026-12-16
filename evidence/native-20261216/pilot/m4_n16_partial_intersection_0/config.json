@@ -1,0 +1,32 @@
+{
+  "parties": 4,
+  "sizes": [
+    16,
+    16,
+    16,
+    16
+  ],
+  "nominal_size": 16,
+  "seed": 0,
+  "mode": "intersection",
+  "case": "partial",
+  "threads": 2,
+  "cap": 262144,
+  "backend": "literal-batched-real-crypto",
+  "reconstruction": "GMW-isZero-v1",
+  "computational_bits": 128,
+  "field_bits": 128,
+  "primitive_ssp": 40,
+  "crypto_randomness": "OS entropy",
+  "network": "unshaped localhost TCP",
+  "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb",
+  "source_sha256": {},
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "input_sha256": {
+    "P1": "9fa8168be6c8b999c65083d1b3cbefddb0e9e72d62b70841197dda2d5be6e939",
+    "P2": "a1a4f429045997429100a7eb7b83d38c49f42b907941ea5f5682d8609c6b9788",
+    "P3": "2a66a7c530c38cf84097ede82d4de9e63b286e7eb5c43b4c1f50111baf32ed26",
+    "P4": "6e9dac5120370e55fa8622e9a4860b77ff51350942d785f5b51823bab747908d"
+  },
+  "accounting": "full fresh execution including base OTs; core excludes connection setup; no ideal oracles"
+}

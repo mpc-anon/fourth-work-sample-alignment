@@ -1,12 +1,12 @@
 {
-  "status": "native-build-and-experiments-pending",
+  "status": "native-build-tests-and-pilot-verified",
   "reference_commits": {
     "three-party-sample-alignment": "5ccb2ea",
     "PUPSI": "cb28f29"
   },
   "backend": "literal-real-crypto",
   "output_reconstruction": "GMW-isZero-v1",
-  "native_experiments_verified": false,
+  "native_experiments_verified": true,
   "volepsi": {
     "repository": "https://github.com/Visa-Research/volepsi",
     "commit": "ec76012ed516e25d3f460af9b8680e1140a5d491"
@@ -39,5 +39,13 @@
     "filename": "main.tex",
     "sha256": "ae489465c7eb339a8accd0ee7e677003fe06119ded95d2f9e9b3af0f5cf6ff03",
     "language": "English"
-  }
+  },
+  "native_executions": 110,
+  "native_boundary_and_chunking_executions": 56,
+  "pilot_executions": 54,
+  "all_outputs_exact": true,
+  "all_traffic_balanced": true,
+  "binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb",
+  "recorded_source_commit": "a3fe620c1dd12e64e40a4338dbf68490ab116aa3",
+  "ci_run_url": "https://github.com/mpc-anon/fourth-work-sample-alignment/actions/runs/49738763929"
 }

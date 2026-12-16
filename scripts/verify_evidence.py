@@ -4,6 +4,8 @@ from pathlib import Path
 
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def verify(root):
+    failures=list(Path(root).rglob('failure.json'))
+    assert not failures,failures
     records=[]
     for path in sorted(Path(root).rglob('result.json')):
         r=json.loads(path.read_text());d=path.parent;c=r['config'];m=c['parties']
@@ -23,6 +25,7 @@ def verify(root):
     assert records,'No native execution records found'
     return dict(verified_runs=len(records),all_outputs_exact=True,all_traffic_balanced=True,records=records)
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('root');p.add_argument('--output');a=p.parse_args();result=verify(a.root)
+    p=argparse.ArgumentParser();p.add_argument('root');p.add_argument('--output');p.add_argument('--expected-runs',type=int);a=p.parse_args();result=verify(a.root)
+    if a.expected_runs is not None:assert result['verified_runs']==a.expected_runs,result['verified_runs']
     if a.output:Path(a.output).write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps({k:v for k,v in result.items() if k!='records'}))

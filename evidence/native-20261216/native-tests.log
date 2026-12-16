@@ -1,0 +1,69 @@
+test_invalid (test_datasets.DatasetTests.test_invalid) ... ok
+test_known_partial (test_datasets.DatasetTests.test_known_partial) ... ok
+test_partition_identity (test_datasets.DatasetTests.test_partition_identity) ... ok
+test_reproducible (test_datasets.DatasetTests.test_reproducible) ... ok
+test_chunking (test_native.NativeTests.test_chunking) ... {"correct": true, "actual_count": 4, "core_seconds": 0.2224808, "sent_bytes": 10413420}
+{"correct": true, "actual_count": 4, "core_seconds": 0.247050046, "sent_bytes": 10496449}
+ok
+test_multi_party_boundaries (test_native.NativeTests.test_multi_party_boundaries) ... {"correct": true, "actual_count": 2, "core_seconds": 0.029958361, "sent_bytes": 688842}
+{"correct": true, "actual_count": 2, "core_seconds": 0.052976173, "sent_bytes": 771871}
+{"correct": true, "actual_count": 8, "core_seconds": 0.031858569, "sent_bytes": 688842}
+{"correct": true, "actual_count": 0, "core_seconds": 0.05266069, "sent_bytes": 771871}
+{"correct": true, "actual_count": 0, "core_seconds": 0.031348682, "sent_bytes": 688842}
+{"correct": true, "actual_count": 0, "core_seconds": 0.052648532, "sent_bytes": 771871}
+{"correct": true, "actual_count": 0, "core_seconds": 0.000467433, "sent_bytes": 872}
+{"correct": true, "actual_count": 0, "core_seconds": 0.000504392, "sent_bytes": 872}
+{"correct": true, "actual_count": 0, "core_seconds": 0.031247549, "sent_bytes": 687178}
+{"correct": true, "actual_count": 0, "core_seconds": 0.052027644, "sent_bytes": 770207}
+{"correct": true, "actual_count": 0, "core_seconds": 0.030886938, "sent_bytes": 687178}
+{"correct": true, "actual_count": 4, "core_seconds": 0.051767381, "sent_bytes": 770207}
+{"correct": true, "actual_count": 0, "core_seconds": 0.000596923, "sent_bytes": 872}
+{"correct": true, "actual_count": 0, "core_seconds": 0.000593924, "sent_bytes": 872}
+{"correct": true, "actual_count": 2, "core_seconds": 0.032286584, "sent_bytes": 685274}
+{"correct": true, "actual_count": 0, "core_seconds": 0.054718191, "sent_bytes": 768303}
+{"correct": true, "actual_count": 0, "core_seconds": 0.033596701, "sent_bytes": 688842}
+{"correct": true, "actual_count": 0, "core_seconds": 0.054863391, "sent_bytes": 771871}
+{"correct": true, "actual_count": 2, "core_seconds": 0.033154966, "sent_bytes": 689690}
+{"correct": true, "actual_count": 2, "core_seconds": 0.054579631, "sent_bytes": 772719}
+{"correct": true, "actual_count": 8, "core_seconds": 0.032745273, "sent_bytes": 689690}
+{"correct": true, "actual_count": 0, "core_seconds": 0.057118019, "sent_bytes": 772719}
+{"correct": true, "actual_count": 0, "core_seconds": 0.034393134, "sent_bytes": 689690}
+{"correct": true, "actual_count": 0, "core_seconds": 0.055416657, "sent_bytes": 772719}
+{"correct": true, "actual_count": 0, "core_seconds": 0.001023197, "sent_bytes": 1720}
+{"correct": true, "actual_count": 0, "core_seconds": 0.000955414, "sent_bytes": 1720}
+{"correct": true, "actual_count": 0, "core_seconds": 0.032702855, "sent_bytes": 688026}
+{"correct": true, "actual_count": 0, "core_seconds": 0.05556395, "sent_bytes": 771055}
+{"correct": true, "actual_count": 0, "core_seconds": 0.032356505, "sent_bytes": 688026}
+{"correct": true, "actual_count": 4, "core_seconds": 0.05729078, "sent_bytes": 771055}
+{"correct": true, "actual_count": 0, "core_seconds": 0.000876809, "sent_bytes": 1720}
+{"correct": true, "actual_count": 0, "core_seconds": 0.000881963, "sent_bytes": 1720}
+{"correct": true, "actual_count": 2, "core_seconds": 0.034388232, "sent_bytes": 686042}
+{"correct": true, "actual_count": 0, "core_seconds": 0.055977065, "sent_bytes": 769071}
+{"correct": true, "actual_count": 0, "core_seconds": 0.032295974, "sent_bytes": 689690}
+{"correct": true, "actual_count": 0, "core_seconds": 0.05517807, "sent_bytes": 772719}
+{"correct": true, "actual_count": 2, "core_seconds": 0.03337215, "sent_bytes": 690538}
+{"correct": true, "actual_count": 2, "core_seconds": 0.055591602, "sent_bytes": 773567}
+{"correct": true, "actual_count": 8, "core_seconds": 0.0331472, "sent_bytes": 690538}
+{"correct": true, "actual_count": 0, "core_seconds": 0.054416545, "sent_bytes": 773567}
+{"correct": true, "actual_count": 0, "core_seconds": 0.034919674, "sent_bytes": 690538}
+{"correct": true, "actual_count": 0, "core_seconds": 0.054774086, "sent_bytes": 773567}
+{"correct": true, "actual_count": 0, "core_seconds": 0.001205599, "sent_bytes": 2568}
+{"correct": true, "actual_count": 0, "core_seconds": 0.001340891, "sent_bytes": 2568}
+{"correct": true, "actual_count": 0, "core_seconds": 0.032977034, "sent_bytes": 688874}
+{"correct": true, "actual_count": 0, "core_seconds": 0.05675495, "sent_bytes": 771903}
+{"correct": true, "actual_count": 0, "core_seconds": 0.032836641, "sent_bytes": 688874}
+{"correct": true, "actual_count": 4, "core_seconds": 0.054149912, "sent_bytes": 771903}
+{"correct": true, "actual_count": 0, "core_seconds": 0.001149148, "sent_bytes": 2568}
+{"correct": true, "actual_count": 0, "core_seconds": 0.001284938, "sent_bytes": 2568}
+{"correct": true, "actual_count": 1, "core_seconds": 0.034676894, "sent_bytes": 686250}
+{"correct": true, "actual_count": 0, "core_seconds": 0.055519742, "sent_bytes": 769279}
+{"correct": true, "actual_count": 0, "core_seconds": 0.034968511, "sent_bytes": 690538}
+{"correct": true, "actual_count": 0, "core_seconds": 0.059629591, "sent_bytes": 773567}
+ok
+test_combined_zero_has_cancellation_error (test_privacy_regression.PrivacyRegression.test_combined_zero_has_cancellation_error) ... ok
+test_raw_sender_shares_reveal_predicates (test_privacy_regression.PrivacyRegression.test_raw_sender_shares_reveal_predicates) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 3.331s
+
+OK
