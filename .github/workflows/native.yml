@@ -52,6 +52,10 @@ jobs:
           ref: ${{ needs.prepare.outputs.revision || github.sha }}
       - name: Build pinned native cryptographic environment
         run: docker build -t fourth-align:research .
+      - name: Reader Docker acceptance check
+        run: |
+          mkdir -p results
+          docker run --rm -v "$PWD/results:/results" fourth-align:research scripts/reader_check.py --output /results/reader-quick
       - name: Native boundary and chunking regressions
         timeout-minutes: 3
         run: |
@@ -60,6 +64,8 @@ jobs:
           docker run --rm -v "$PWD/results:/results" -e ALIGN_TEST_RECORDS=/results/correctness fourth-align:research -m unittest discover -s tests -v 2>&1 | tee results/native-tests.log
       - name: Matched-input randomized-order optimization experiments
         run: docker run --rm -v "$PWD/results:/results" fourth-align:research -m alignbench.ablation --output /results/optimization --parties 3 5 8 --sizes 64 256 1024 --repetitions 5
+      - name: Independently verify every execution record
+        run: docker run --rm -v "$PWD/results:/results" fourth-align:research scripts/verify_evidence.py /results --expected-runs 660 --output /results/verification.json
       - name: Preserve execution evidence
         if: always()
         uses: actions/upload-artifact@v4
