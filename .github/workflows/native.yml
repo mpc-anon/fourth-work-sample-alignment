@@ -1,0 +1,64 @@
+name: Native protocol and pilot experiments
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  prepare:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      revision: ${{ steps.publish.outputs.revision }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Expand initial source delivery if present
+        id: publish
+        shell: bash
+        run: |
+          if [ -f source-delivery.zip ]; then
+            python3 - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          root = Path.cwd().resolve()
+          with ZipFile('source-delivery.zip') as archive:
+              for member in archive.infolist():
+                  path = Path(member.filename)
+                  if path.is_absolute() or '..' in path.parts or '.git' in path.parts or '.github' in path.parts:
+                      raise ValueError('Unexpected source archive path')
+                  if not (root / path).resolve().is_relative_to(root):
+                      raise ValueError('Source archive escapes checkout')
+              archive.extractall(root)
+          PY
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git rm source-delivery.zip
+            git add .
+            git commit -m 'Install English multi-party protocol source and experiment harness'
+            git push
+          fi
+          echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+  native:
+    needs: prepare
+    if: always() && (needs.prepare.result == 'success' || github.event_name == 'pull_request')
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.prepare.outputs.revision || github.sha }}
+      - name: Build pinned native cryptographic environment
+        run: docker build -t fourth-align:research .
+      - name: Native boundary and chunking regressions
+        run: |
+          mkdir -p results
+          set -o pipefail
+          docker run --rm fourth-align:research -m unittest discover -s tests -v 2>&1 | tee results/native-tests.log
+      - name: Repeated multi-party pilot measurements
+        run: docker run --rm -v "$PWD/results:/results" fourth-align:research -m alignbench.suite --output /results/pilot --parties 3 4 5 --sizes 16 64 --repetitions 3
+      - name: Preserve execution evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-execution-evidence
+          path: results/
