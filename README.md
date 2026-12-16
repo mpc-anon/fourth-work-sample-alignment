@@ -1,112 +1,72 @@
-# Multi-party sample alignment (fourth work)
+# Work4: multi-party sample alignment
 
-Native research implementation of the protocol specified in the supplied
-English `main.tex`, for m >= 3 parties. It supports:
+This repository runs two private set queries for three or more parties:
 
-- Intersection: X1 intersect ... intersect Xm.
-- Difference: (X1 intersect ... intersect X(m-1)) minus Xm.
+- Intersection: `X1 intersect ... intersect Xm`.
+- Difference: `(X1 intersect ... intersect X(m-1)) minus Xm`.
 
-Each party runs in a separate C++ process and reads its own input file.
-Python generates synthetic inputs, launches processes, records measurements,
-and checks the final output independently after the native execution.
+Each party is a separate C++ process. P1 receives the result. The Python
+runner prepares synthetic data, starts the parties and checks their output
+after they finish. The native code uses Baxos, RsOPPRF, GMW and IKNP ROT.
 
-## Build and run with Docker
+## Start here
 
-Use Docker Desktop with the Linux backend, or Docker Engine on Linux.
-The dependency source archives are included and the base image is pinned.
+| If you want to... | Read |
+|---|---|
+| Build the container and try one small example | [Docker setup](docs/SETUP.md) |
+| See how the repository fits together | [Visual guide](docs/VISUAL_GUIDE.md) |
+| Follow the C++ protocol | [Code guide](docs/CODE_GUIDE.md) |
+| Choose an execution profile or dataset | [Configuration](docs/CONFIGURATION.md) |
+| Understand what was moved or parallelized | [Optimization notes](docs/OPTIMIZATION.md) |
+| Inspect recorded measurements | [Results](docs/RESULTS.md) and [validation status](docs/VALIDATION_STATUS.md) |
 
-```sh
-git clone https://github.com/mpc-anon/fourth-work-sample-alignment.git
-cd fourth-work-sample-alignment
-docker build -t fourth-align:research .
-docker run --rm fourth-align:research -m unittest discover -s tests -v
-mkdir -p results
-docker run --rm -v "$PWD/results:/results" fourth-align:research -m alignbench.run --parties 4 --size 64 --mode intersection --output /results/m4-intersection
-docker run --rm -v "$PWD/results:/results" fourth-align:research -m alignbench.run --parties 4 --size 64 --mode difference --output /results/m4-difference
-```
+## A first run on Windows
 
-On Windows PowerShell, use this bind-mount form:
+Start Docker Desktop with a Linux engine, then open a normal PowerShell:
 
 ```powershell
-New-Item -ItemType Directory -Force results | Out-Null
-docker run --rm --mount "type=bind,source=$($PWD.Path)/results,target=/results" fourth-align:research -m alignbench.run --parties 4 --size 64 --mode difference --output /results/m4-difference
+git clone https://github.com/mpc-anon/fourth-work-sample-alignment.git
+cd fourth-work-sample-alignment
+powershell -File scripts/reproduce.ps1 -Stage Quick
 ```
 
-A complete build, native boundary regression tests and repeated pilot timing
-runs can be launched with `scripts/build-and-test.ps1` on Windows.
+The quick check builds the image and runs both queries with four parties,
+using the baseline and optimized profiles. Each query should return two
+identifiers. A successful run ends with `passed: true` in `complete.json`
+and an independent `verification.json`. Both files stay under `results/`.
 
-Run repeated measurements directly:
+For Linux commands and manual Docker commands, use [the setup guide](docs/SETUP.md).
+Readers need Git and Docker; they do not need Codex or GitHub Actions.
 
-```sh
-docker run --rm -v "$PWD/results:/results" fourth-align:research -m alignbench.suite --output /results/pilot --parties 3 4 5 --sizes 16 64 256 --repetitions 3
-```
+## What the profiles change
 
-Every execution uses a new directory containing configuration, input and
-binary fingerprints, native role logs, phase timings, transmitted/received
-bytes, per-role peak RSS, P1 output and exact-output verification. Existing
-records are never overwritten. Fresh base OT setup is included in timings.
-Cryptographic randomness comes from OS entropy, independently of public
-dataset seeds. Socket byte counts exclude TCP/IP framing.
-
-## Protocol and implementation map
-
-| English manuscript step | Concrete implementation |
+| Profile | Execution |
 |---|---|
-| Offline randomized labels | P1 generates independent 128-bit labels |
-| Correlated OKVS | Baxos plus an independent GF128 column; D2 and PRG seed shares |
-| Local refresh and aggregation | P2 through P(m-1) refresh locally; P2 aggregates |
-| Label membership | Domain-separated batched RsOPPRF |
-| Membership in Xm | RsOPPRF for intersection queries |
-| Non-membership in Xm | RsOPPRF/GMW bssPMT followed by IKNP ROT |
-| Output recovery | Secure GMW zero test between P1/P2; only P1 opens result bits |
+| `baseline` | The label test and last-party predicate run in sequence. |
+| `parallel` | The last-party predicate overlaps correlated OKVS work and the label test. |
+| `precomputed` | Also prepares fresh random-choice ROT while bssPMT runs, then corrects the choices. |
+| `optimized` | Also builds large programming lists in parallel and opens only the required party connections. |
 
-The output recovery is an explicit refinement of the manuscript. Sending
-raw sender shares to P1, as written in the manuscript, exposes intermediate
-predicates. Here Pm transfers its share to P2; P1 and P2 securely test the
-combined residual. See [protocol review](docs/PROTOCOL_REVIEW.md).
-This refinement still needs a complete joint-view simulation proof.
+The input sets, query and output rule stay the same. Every branch has its own
+PRNG and socket. Preprocessing remains part of the full execution time; OT
+material is fresh for each run. The [protocol map](docs/CODE_GUIDE.md#protocol-map)
+separates these scheduling changes from the secure reconstruction refinement.
 
-The current `literal` batching profile materializes every sender key for
-every candidate. Its programming cost is O(n1*(n2+nm)); chunking bounds
-memory, not total work. It does not demonstrate the manuscript's assumed
-linear batched-primitive complexity. No optimized profile is silently
-substituted. All arithmetic uses GF(2^128), where addition is XOR.
+## Source and evidence
 
-## Repository layout
+`native/` contains the protocol; `alignbench/` contains its Python runner.
+`tests/` covers datasets, algebraic regressions and native boundary cases.
+`scripts/` contains reader checks and record verification. `evidence/` holds
+published runs, while `results/` is for your own runs and is excluded from Git.
 
-| Directory | Purpose |
-|---|---|
-| `native/` | Multi-party protocol and concrete cryptographic wrappers |
-| `alignbench/` | Dataset generation, native runner and repeated measurements |
-| `tests/` | Dataset, privacy-regression and native integration tests |
-| `scripts/` | Reproducible build and dependency compatibility patches |
-| `vendor/` | Pinned upstream source archives with original licenses |
-| `docs/` | Protocol review, experiment design and validation status |
-| `evidence/` | Recorded checks; no imported three-party timing results |
-| `results/` | Local execution records, excluded from Git |
+The literal batching backend still programs every sender key for every
+candidate. Parallelism changes scheduling and constants; it does not remove
+that quadratic programming work. See [protocol review](docs/PROTOCOL_REVIEW.md)
+for the reconstruction change and security assumptions. Local TCP requires
+confidential authenticated channels before use outside this benchmark.
 
-The structure follows [PUPSI](https://github.com/mpc-anon/PUPSI). Primitive
-wrappers, dependency adaptations and the uniform-fiber OKVS implementation
-are derived from the user-provided
+The layout follows [PUPSI](https://github.com/mpc-anon/PUPSI). Primitive
+wrappers and dependency patches come from the user-provided
 [three-party artifact](https://github.com/mpc-anon/three-party-sample-alignment)
-at reference commit `5ccb2ea`; the multi-party orchestration and harness are
-new. Exact dependency versions and archive hashes appear in `manifest.json`.
-The manuscript and identifying author information are not included.
-
-## Validation and scope
-
-[Recorded results](docs/RESULTS.md) contain 110 verified native executions:
-56 boundary/chunking cases and 54 repeated pilot measurements. All eight test
-methods passed without skips; all outputs were exact and traffic balanced.
-[Validation status](docs/VALIDATION_STATUS.md) describes scope and limits. CI
-builds the Docker image and runs genuine native cryptography. Passing output tests is not a
-privacy proof. No timing results are fabricated or copied from references.
-
-The intended analysis is static semi-honest, with no corruption set containing
-both P1 and P2. Its full proof, including the reconstruction refinement,
-remains work to be reviewed. Encoding/rank, observable-abort, independent
-random-oracle and subprotocol assumptions are retained. Local TCP is
-unauthenticated; deployment requires confidential authenticated channels.
-Same-machine party processes do not provide OS-enforced input isolation.
-This is a research prototype, not an audited deployment library. Federated
-model training is outside this artifact.
+at `5ccb2ea`. The multi-party coordinator, profiles and runner are maintained
+here. Dependency versions and archive hashes are in [manifest.json](manifest.json).

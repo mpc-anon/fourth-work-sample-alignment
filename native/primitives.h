@@ -16,6 +16,7 @@
 #include <sstream>
 #include <set>
 #include <thread>
+#include <future>
 #include <sys/resource.h>
 using namespace volePSI;
 using oc::block;
@@ -44,7 +45,17 @@ struct Stats{
 // Domain separation makes the batch index part of an OPPRF key. Every logical
 // (batch,set-element) pair is materialized. Chunking bounds memory, NOT work.
 block tagged(const char* domain,u64 k,block x){oc::RandomOracle h(16);h.Update(domain,std::strlen(domain));h.Update(k);h.Update(x);block out;h.Final(out);return out;}
-Blocks bopprf(bool sender,Socket& s,Blocks& own,u64 queryCount,u64 setCount,PRNG& prng,u64 threads,u64 maxEntries,const char* domain,Stats& stats){
+// Worker tasks read immutable keys/masks and write disjoint rows. PRNG use
+// remains on the calling thread; no random generator is shared with workers.
+template<class F> void parallel_rows(u64 rows,u64 threads,bool enabled,F fn){
+ const auto workers=std::min(rows,threads);
+ if(!enabled||workers<2){for(u64 k=0;k<rows;++k)fn(k);return;}
+ std::vector<std::future<void>> jobs;
+ for(u64 w=0;w<workers;++w){const auto a=rows*w/workers,b=rows*(w+1)/workers;
+  jobs.push_back(std::async(std::launch::async,[&,a,b]{for(u64 k=a;k<b;++k)fn(k);}));}
+ for(auto& job:jobs)job.get();
+}
+Blocks bopprf(bool sender,Socket& s,Blocks& own,u64 queryCount,u64 setCount,PRNG& prng,u64 threads,u64 maxEntries,const char* domain,Stats& stats,bool parallelKeys=false){
  Blocks out(queryCount);
  const u64 width=std::max<u64>(1,setCount);
  const u64 chunk=std::max<u64>(1,maxEntries/width);
@@ -52,11 +63,12 @@ Blocks bopprf(bool sender,Socket& s,Blocks& own,u64 queryCount,u64 setCount,PRNG
   u64 len=std::min(chunk,queryCount-start), count=len*width;
   if(sender){
    Blocks keys(count),values(count);
-   for(u64 k=0;k<len;++k){out[start+k]=prng.get();for(u64 j=0;j<width;++j){
+   for(u64 k=0;k<len;++k)out[start+k]=prng.get();
+   parallel_rows(len,threads,parallelKeys&&count>=4096,[&](u64 k){for(u64 j=0;j<width;++j){
     // An empty sender set uses a separate, unreachable dummy-key namespace.
     keys[k*width+j]=setCount?tagged(domain,start+k,own[j]):tagged("empty-set-dummy",start+k,oc::ZeroBlock);
     values[k*width+j]=out[start+k];
-   }}
+   }});
    RsOpprfSender op;macoro::sync_wait(op.send(len,keys,oc::span<block>(values),prng,threads,s));
   }else{
    Blocks q(len),v(len);for(u64 k=0;k<len;++k)q[k]=tagged(domain,start+k,own[start+k]);
@@ -107,8 +119,8 @@ Blocks bucket_opprf(bool sender,Socket& s,Blocks& own,Layout& layout,PRNG& prng,
 }
 // A concrete bssPMT: programmable membership shares followed by GMW is-zero.
 // Neither role reconstructs the bit. It adds a <=2^-128 random equality error.
-oc::BitVector bsspmt(bool sender,Socket& s,Blocks& own,u64 nq,u64 ns,PRNG& prng,u64 threads,u64 cap,Stats& stats,Layout* layout){
- auto local=layout?bucket_opprf(sender,s,own,*layout,prng,threads,"bssPMT",stats):bopprf(sender,s,own,nq,ns,prng,threads,cap,"bssPMT",stats);
+oc::BitVector bsspmt(bool sender,Socket& s,Blocks& own,u64 nq,u64 ns,PRNG& prng,u64 threads,u64 cap,Stats& stats,Layout* layout,bool parallelKeys=false){
+ auto local=layout?bucket_opprf(sender,s,own,*layout,prng,threads,"bssPMT",stats):bopprf(sender,s,own,nq,ns,prng,threads,cap,"bssPMT",stats,parallelKeys);
  oc::BitVector bits(nq);
  if(!nq)return bits;
  auto cir=isZeroCircuit(128);Gmw g;

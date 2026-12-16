@@ -1,4 +1,10 @@
-# Validation status - 2026-12-16
+# Current validation status
+
+The four-profile optimization revision is awaiting native Docker validation.
+The 110 records below belong to the previously verified revision. They are
+retained as historical evidence and are not measurements of the new profiles.
+
+# Previous verified revision
 
 The Docker image built successfully on a GitHub-hosted Ubuntu Linux runner. All eight unittest methods passed without skips. Native integration tests executed 54 boundary cases and two chunking cases; the repeated pilot suite executed 54 additional cases. Parties were separate native C++ processes using real OKVS, OPPRF, GMW and ROT implementations.
 

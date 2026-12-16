@@ -13,3 +13,12 @@ class PrivacyRegression(unittest.TestCase):
   # cancel with probability 1/8. The implementation uses 128-bit GF.
   pairs=[(a,b) for a in range(8) for b in range(8)]
   self.assertEqual(sum(a^b==0 for a,b in pairs),8)
+
+ def test_precomputed_rot_correction_truth_table(self):
+  for e0 in (0,1):
+   for e1 in (0,1):
+    for c in (0,1):
+     d=c^e1
+     self.assertEqual((e0^d)==c,(e0^e1)==0)
+ def test_rot_choice_correction_is_uniform(self):
+  for e1 in (0,1):self.assertEqual(sorted(c^e1 for c in (0,1)),[0,1])

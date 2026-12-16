@@ -14,10 +14,12 @@ def records(name):
 class NativeTests(unittest.TestCase):
  def test_multi_party_boundaries(self):
   with records('boundaries') as d:
-   for m in (3,4,5):
-    for case in ('partial','identical','disjoint','empty_first','empty_pivot','empty_last','all_empty','unequal','no_common_prefix'):
-     for mode in ('intersection','difference'):
-      with self.subTest(m=m,case=case,mode=mode):run_case(Path(d)/f'{m}-{case}-{mode}',m,8,3,mode,case,threads=2)
+   for profile in ('baseline','parallel','precomputed','optimized'):
+    for m in (3,4,5,8):
+     for case in ('partial','identical','disjoint','empty_first','empty_pivot','empty_last','all_empty','unequal','no_common_prefix'):
+      for mode in ('intersection','difference'):
+       with self.subTest(profile=profile,m=m,case=case,mode=mode):run_case(Path(d)/f'{profile}-{m}-{case}-{mode}',m,8,3,mode,case,threads=2,timeout=30,profile=profile)
  def test_chunking(self):
   with records('chunking') as d:
-   for mode in ('intersection','difference'):run_case(Path(d)/mode,4,17,5,mode,cap=10)
+   for profile in ('baseline','parallel','precomputed','optimized'):
+    for mode in ('intersection','difference'):run_case(Path(d)/f'{profile}-{mode}',4,17,5,mode,cap=10,timeout=30,profile=profile)

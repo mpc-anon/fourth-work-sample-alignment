@@ -12,6 +12,7 @@ COPY native/ /opt/align-native/
 RUN cmake --build /opt/align-build --target align_native -j 4
 COPY alignbench /app/alignbench
 COPY tests /app/tests
+COPY scripts /app/scripts
 WORKDIR /app
 ENV PYTHONPATH=/app PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 ALIGN_BINARY=/opt/align-build/align_native
 ENTRYPOINT ["python3"]
