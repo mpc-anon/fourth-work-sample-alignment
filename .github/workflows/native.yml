@@ -2,6 +2,9 @@ name: Native protocol and pilot experiments
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   prepare:
     if: github.event_name != 'pull_request'
@@ -53,9 +56,9 @@ jobs:
         run: |
           mkdir -p results
           set -o pipefail
-          docker run --rm fourth-align:research -m unittest discover -s tests -v 2>&1 | tee results/native-tests.log
+          docker run --rm -v "$PWD/results:/results" -e ALIGN_TEST_RECORDS=/results/correctness fourth-align:research -m unittest discover -s tests -v 2>&1 | tee results/native-tests.log
       - name: Repeated multi-party pilot measurements
-        run: docker run --rm -v "$PWD/results:/results" fourth-align:research -m alignbench.suite --output /results/pilot --parties 3 4 5 --sizes 16 64 --repetitions 3
+        run: docker run --rm -v "$PWD/results:/results" fourth-align:research -m alignbench.suite --output /results/pilot --parties 3 4 5 --sizes 16 64 256 --repetitions 3
       - name: Preserve execution evidence
         if: always()
         uses: actions/upload-artifact@v4
