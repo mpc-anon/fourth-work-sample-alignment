@@ -43,7 +43,10 @@ def run_case(out,m=4,n=64,seed=1,mode='intersection',case='partial',threads=2,ca
             time.sleep(.02)
         if any(p.returncode for p in processes): raise RuntimeError('native role failed')
     except Exception as e:
-        (out/'failure.json').write_text(json.dumps(dict(error=str(e),wall_seconds=time.perf_counter()-start)))
+        for h in handles: h.flush()
+        tails={f'P{i}':(out/f'P{i}.log').read_text(errors='replace')[-8000:] for i in range(1,len(processes)+1)}
+        print(json.dumps(dict(native_failure=str(e),role_log_tails=tails)),flush=True)
+        (out/'failure.json').write_text(json.dumps(dict(error=str(e),role_log_tails=tails,wall_seconds=time.perf_counter()-start)))
         raise
     finally:
         for p in processes:

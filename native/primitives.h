@@ -27,11 +27,12 @@ using Blocks=std::vector<block>;
 template<class T> void tx(Socket& s,T& v){macoro::sync_wait(s.send(v));}
 template<class T> void rx(Socket& s,T& v){macoro::sync_wait(s.recv(v));}
 void sendblocks(Socket& s,Blocks& v){
+ if(v.empty())return; // Public zero length: no transport operation on either side.
  // An rvalue span is only enqueued by coproto. Flush before v can be destroyed
  // or modified, especially the ordinary party's refreshed OKVS vector.
  macoro::sync_wait(s.send(oc::span<block>(v)));macoro::sync_wait(s.flush());
 }
-void recvblocks(Socket& s,Blocks& v){macoro::sync_wait(s.recv(oc::span<block>(v)));}
+void recvblocks(Socket& s,Blocks& v){if(v.empty())return;macoro::sync_wait(s.recv(oc::span<block>(v)));}
 std::string hex(block b){std::ostringstream s; for(unsigned i=0;i<16;++i)s<<std::hex<<std::setw(2)<<std::setfill('0')<<unsigned(b.get<oc::u8>(i));return s.str();}
 block unhex(const std::string& h){if(h.size()!=32 || h.find_first_not_of("0123456789abcdef")!=std::string::npos)throw std::runtime_error("128-bit lowercase hex identifier required");block b;for(unsigned i=0;i<16;++i)b.set<oc::u8>(i,std::stoul(h.substr(2*i,2),nullptr,16));return b;}
 Blocks load(const std::string& path){std::ifstream f(path);if(!f)throw std::runtime_error("input unavailable");Blocks v;std::set<std::string> seen;for(std::string h;std::getline(f,h);){if(h.empty())continue;if(!seen.insert(h).second)throw std::runtime_error("duplicate input");v.push_back(unhex(h));}return v;}

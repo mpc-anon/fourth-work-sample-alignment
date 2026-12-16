@@ -24,12 +24,12 @@ int main(int argc,char** argv){
    if(role==1){
     labels.resize(ns[0]);for(auto& x:labels)x=prng.get();d=okvs.encode(own,labels,prng);
     for(int i=3;i<m;++i){block seed=prng.get();PRNG g(seed);Blocks share(d.size());g.get(share.data(),share.size());for(u64 j=0;j<d.size();++j)d[j]=d[j]^share[j];tx(ch(i),seed);}
-    sendblocks(ch(2),d);
+    sendblocks(ch(2),d);stats.phase("offline_local",t);
    }else if(role==2){
-    recvblocks(ch(1),d);d=okvs.refresh(own,d,prng);
+    recvblocks(ch(1),d);stats.phase("offline_local",t);auto refreshStart=Clock::now();d=okvs.refresh(own,d,prng);
     for(int i=3;i<m;++i){Blocks fresh(d.size());recvblocks(ch(i),fresh);for(u64 j=0;j<d.size();++j)d[j]=d[j]^fresh[j];}
-    labels=okvs.decode(own,d);std::set<std::string> seen;for(auto x:labels)if(!seen.insert(hex(x)).second)throw std::runtime_error("duplicate pivot label; abort");
-   }else{block seed;rx(ch(1),seed);PRNG g(seed);g.get(d.data(),d.size());auto fresh=okvs.refresh(own,d,prng);sendblocks(ch(2),fresh);}
+    labels=okvs.decode(own,d);stats.phase("refresh_aggregate_local",refreshStart);std::set<std::string> seen;for(auto x:labels)if(!seen.insert(hex(x)).second)throw std::runtime_error("duplicate pivot label; abort");
+   }else{block seed;rx(ch(1),seed);PRNG g(seed);g.get(d.data(),d.size());stats.phase("offline_local",t);auto refreshStart=Clock::now();auto fresh=okvs.refresh(own,d,prng);sendblocks(ch(2),fresh);stats.phase("refresh_aggregate_local",refreshStart);}
   }
   stats.phase("correlated_okvs",t);t=Clock::now();u64 n=ns[0];Blocks residual(n,oc::ZeroBlock),last(n,oc::ZeroBlock);
   if(role==1||role==2)residual=bopprf(role==2,ch(role==1?2:1),labels,n,ns[1],prng,threads,cap,"fourth-label-membership",stats);
