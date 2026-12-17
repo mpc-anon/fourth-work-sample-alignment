@@ -1,0 +1,68 @@
+name: Unbalanced large-sender pilot
+on:
+  push:
+    paths: ['.github/workflows/large-unbalanced.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [intersection, difference]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the published native implementation
+        run: docker build -t fourth-align:pilot .
+      - name: Measure eight candidates against two larger sets
+        env:
+          MODE: ${{ matrix.mode }}
+        run: |
+          mkdir -p results
+          docker run --rm -i -v "$PWD/results:/results" -e MODE fourth-align:pilot - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          import alignbench.run as harness
+          from alignbench.datasets import generate, oracle
+
+          def unbalanced(m, n, seed, case):
+              parties = generate(m, n, seed, case)
+              large_pivot, large_last = map(set, parties[1:])
+              joint = [x for x in parties[0] if x in large_pivot and x in large_last][:2]
+              excluded = [x for x in parties[0] if x in large_pivot and x not in large_last][:2]
+              private = [x for x in parties[0] if x not in large_pivot and x not in large_last][:4]
+              parties[0] = sorted(joint + excluded + private)
+              assert list(map(len, parties)) == [8, n, n]
+              assert len(oracle(parties, "intersection")) == len(oracle(parties, "difference")) == 2
+              return parties
+
+          mode = os.environ["MODE"]
+          harness.generate = unbalanced
+          root = Path("/results")
+          for power in (16, 18, 20):
+              for seed in (1, 2, 3):
+                  out = root / f"{mode}-n{power}-seed{seed}"
+                  try:
+                      record = harness.run_case(out, m=3, n=2**power, seed=seed, mode=mode,
+                                                profile="optimized", timeout=300)
+                      assert record["config"]["sizes"] == [8, 2**power, 2**power]
+                      assert record["expected_count"] == record["actual_count"] == 2
+                      assert record["correct"] and record["traffic_balanced"]
+                  except Exception as error:
+                      (root / f"{out.name}.error.json").write_text(json.dumps({"failure": repr(error)}) + "\n")
+          assert len(list(root.glob("*/result.json"))) == 9
+          assert not list(root.glob("*.error.json"))
+          PY
+      - name: Archive timings and verification records
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unbalanced-${{ matrix.mode }}
+          path: |
+            results/**/*.json
+            results/**/*.log
+            results/**/output.txt
