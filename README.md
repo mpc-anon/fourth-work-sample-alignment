@@ -81,3 +81,7 @@ The [large-sender pilot](docs/UNBALANCED.md) measures eight candidates against t
 ## Large-sender scaling
 
 The [large-sender study](docs/LARGE-SENDER-SCALING.md) compares three, five and ten parties across sender sizes up to 1,048,576 identifiers. Its records include both execution profiles and both queries.
+
+## Audit workload ablations
+
+The [audit studies](docs/AUDIT-WORKLOADS.md) separate profile changes and vary the shortlist size. They include 200 matched native runs with raw records and verification.

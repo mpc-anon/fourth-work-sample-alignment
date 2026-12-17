@@ -1,0 +1,24 @@
+{
+  "run": 50009776968,
+  "head": "a25cb2d361c8acf87960ac9756698044837bc1b3",
+  "runs": 200,
+  "verified_outputs": 200,
+  "profile_runs": 80,
+  "candidate_runs": 120,
+  "modeled_inputs": "Synthetic shortlist audit, two hits per query",
+  "artifact_digests": {
+    "audit-candidates-difference": "sha256:53d101a5c675ca4c756a9e8e257985a0db19d0db2d3984d1c114715ff00f98f2",
+    "audit-profiles-difference": "sha256:df4fbfaf40b6ac1bc9d9d17ca7863340552cd36eb3da7878836f339965164beb",
+    "audit-profiles-intersection": "sha256:aa456349df5d21cc3232f2c12efec5bdb7a803d739a197ed6e5780c55f6373c9",
+    "audit-candidates-intersection": "sha256:09a4240a0249d73635aa175c82ed32e9d876344f7f3f029c6992124a94180eb1"
+  },
+  "validation": [
+    "archive digest",
+    "native sources",
+    "regenerated input hashes",
+    "exact selected identifiers",
+    "per-role traffic and times",
+    "entry count",
+    "connection topology"
+  ]
+}
