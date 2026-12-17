@@ -1,0 +1,76 @@
+name: Large-sender scaling across party counts
+on:
+  push:
+    paths: ['.github/workflows/large-sender-scaling.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  scaling:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [intersection, difference]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build native Docker environment
+        run: docker build -t fourth-align:scaling .
+      - name: Compare profiles on matched large-sender inputs
+        env:
+          MODE: ${{ matrix.mode }}
+        run: |
+          mkdir -p results
+          docker run --rm -i -v "$PWD/results:/results" -e MODE fourth-align:scaling - <<'PY'
+          import itertools
+          import json
+          import os
+          import random
+          from pathlib import Path
+          import alignbench.run as harness
+          from alignbench.datasets import generate, oracle
+
+          mode = os.environ["MODE"]
+          root = Path("/results")
+          order = random.Random(47382)
+          blocks = list(itertools.product((3, 5, 10), (16, 18, 20), (1, 2, 3)))
+          order.shuffle(blocks)
+          (root / "blocks.json").write_text(json.dumps(blocks) + "\n")
+          for m, power, seed in blocks:
+              n = 2**power
+              sets = generate(m, n, seed, "partial")
+              pivot, last = map(set, (sets[1], sets[-1]))
+              both = [x for x in sets[0] if x in pivot and x in last][:2]
+              ordinary = [x for x in sets[0] if x in pivot and x not in last][:2]
+              private = [x for x in sets[0] if x not in pivot and x not in last][:4]
+              sets[0] = sorted(both + ordinary + private)
+              del pivot, last
+              assert len(oracle(sets, mode)) == 2
+              harness.generate = lambda *_: sets
+              profiles = ["baseline", "optimized"]
+              order.shuffle(profiles)
+              reports = []
+              for profile in profiles:
+                  out = root / f"{mode}-m{m}-n{power}-s{seed}-{profile}"
+                  print(out.name, flush=True)
+                  result = harness.run_case(out, m=m, n=n, seed=seed, mode=mode,
+                                            profile=profile, timeout=300)
+                  assert result["config"]["sizes"] == [8] + [n]*(m-1)
+                  assert result["actual_count"] == result["expected_count"] == 2
+                  assert result["correct"] and result["traffic_balanced"]
+                  reports.append(result)
+                  for i in range(1, m+1):
+                      (out / f"P{i}.txt").unlink()
+              assert reports[0]["config"]["input_sha256"] == reports[1]["config"]["input_sha256"]
+          assert len(list(root.glob("*/result.json"))) == 54
+          PY
+      - name: Preserve native results and logs
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: large-sender-scaling-${{ matrix.mode }}
+          path: |
+            results/**/*.json
+            results/**/*.log
+            results/**/output.txt
