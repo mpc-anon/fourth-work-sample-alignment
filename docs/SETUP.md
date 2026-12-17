@@ -102,3 +102,22 @@ docker run --rm -v "$PWD/results:/results" fourth-align:research scripts/verify_
 Native tests should not be skipped inside the image. Running Python tests on
 a host without the C++ binary skips those integration methods and is not a
 substitute for the Docker check.
+
+## What the helper leaves on disk
+
+For a quick run, the generated directory looks like this:
+
+```text
+results/reader-DATE-ID/
+  quick/
+    complete.json
+    baseline-intersection/
+    baseline-difference/
+    optimized-intersection/
+    optimized-difference/
+  verification.json
+```
+
+If your PowerShell execution policy blocks `.ps1` files, use the manual Docker
+commands above. Those commands do not require changing a system policy.
+The image and experiment code are the same in both paths.

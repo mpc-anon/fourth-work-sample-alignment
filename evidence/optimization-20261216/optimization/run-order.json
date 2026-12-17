@@ -1,0 +1,1082 @@
+[
+  {
+    "parties": 3,
+    "size": 256,
+    "mode": "difference",
+    "seed": 4,
+    "profiles": [
+      "parallel",
+      "precomputed",
+      "optimized",
+      "baseline"
+    ]
+  },
+  {
+    "parties": 5,
+    "size": 64,
+    "mode": "difference",
+    "seed": 0,
+    "profiles": [
+      "precomputed",
+      "optimized",
+      "parallel",
+      "baseline"
+    ]
+  },
+  {
+    "parties": 5,
+    "size": 1024,
+    "mode": "intersection",
+    "seed": 3,
+    "profiles": [
+      "precomputed",
+      "baseline",
+      "parallel",
+      "optimized"
+    ]
+  },
+  {
+    "parties": 5,
+    "size": 64,
+    "mode": "difference",
+    "seed": 2,
+    "profiles": [
+      "parallel",
+      "optimized",
+      "baseline",
+      "precomputed"
+    ]
+  },
+  {
+    "parties": 8,
+    "size": 1024,
+    "mode": "difference",
+    "seed": 4,
+    "profiles": [
+      "baseline",
+      "parallel",
+      "precomputed",
+      "optimized"
+    ]
+  },
+  {
+    "parties": 8,
+    "size": 256,
+    "mode": "difference",
+    "seed": 4,
+    "profiles": [
+      "parallel",
+      "precomputed",
+      "baseline",
+      "optimized"
+    ]
+  },
+  {
+    "parties": 8,
+    "size": 1024,
+    "mode": "intersection",
+    "seed": 3,
+    "profiles": [
+      "optimized",
+      "baseline",
+      "precomputed",
+      "parallel"
+    ]
+  },
+  {
+    "parties": 8,
+    "size": 1024,
+    "mode": "intersection",
+    "seed": 2,
+    "profiles": [
+      "precomputed",
+      "parallel",
+      "optimized",
+      "baseline"
+    ]
+  },
+  {
+    "parties": 5,
+    "size": 1024,
+    "mode": "intersection",
+    "seed": 1,
+    "profiles": [
+      "precomputed",
+      "baseline",
+      "optimized",
+      "parallel"
+    ]
+  },
+  {
+    "parties": 5,
+    "size": 256,
+    "mode": "difference",
+    "seed": 4,
+    "profiles": [
+      "precomputed",
+      "baseline",
+      "parallel",
+      "optimized"
+    ]
+  },
+  {
+    "parties": 5,
+    "size": 256,
+    "mode": "difference",
+    "seed": 2,
+    "profiles": [
+      "precomputed",
+      "optimized",
+      "parallel",
+      "baseline"
+    ]
+  },
+  {
+    "parties": 3,
+    "size": 256,
+    "mode": "intersection",
+    "seed": 1,
+    "profiles": [
+      "baseline",
+      "optimized",
+      "precomputed",
+      "parallel"
+    ]
+  },
+  {
+    "parties": 8,
+    "size": 64,
+    "mode": "intersection",
+    "seed": 2,
+    "profiles": [
+      "precomputed",
+      "optimized",
+      "baseline",
+      "parallel"
+    ]
+  },
+  {
+    "parties": 8,
+    "size": 256,
+    "mode": "intersection",
+    "seed": 3,
+    "profiles": [
+      "baseline",
+      "optimized",
+      "precomputed",
+      "parallel"
+    ]
+  },
+  {
+    "parties": 8,
+    "size": 64,
+    "mode": "difference",
+    "seed": 0,
+    "profiles": [
+      "precomputed",
+      "optimized",
+      "baseline",
+      "parallel"
+    ]
+  },
+  {
+    "parties": 3,
+    "size": 1024,
+    "mode": "intersection",
+    "seed": 1,
+    "profiles": [
+      "parallel",
+      "baseline",
+      "optimized",
+      "precomputed"
+    ]
+  },
+  {
+    "parties": 8,
+    "size": 256,
+    "mode": "intersection",
+    "seed": 1,
+    "profiles": [
+      "baseline",
+      "optimized",
+      "precomputed",
+      "parallel"
+    ]
+  },
+  {
+    "parties": 3,
+    "size": 64,
+    "mode": "intersection",
+    "seed": 0,
+    "profiles": [
+      "precomputed",
+      "optimized",
+      "baseline",
+      "parallel"
+    ]
+  },
+  {
+    "parties": 8,
+    "size": 1024,
+    "mode": "intersection",
+    "seed": 1,
+    "profiles": [
+      "baseline",
+      "parallel",
+      "precomputed",
+      "optimized"
+    ]
+  },
+  {
+    "parties": 5,
+    "size": 256,
+    "mode": "intersection",
+    "seed": 3,
+    "profiles": [
+      "optimized",
+      "precomputed",
+      "parallel",
+      "baseline"
+    ]
+  },
+  {
+    "parties": 8,
+    "size": 1024,
+    "mode": "difference",
+    "seed": 0,
+    "profiles": [
+      "optimized",
+      "parallel",
+      "baseline",
+      "precomputed"
+    ]
+  },
+  {
+    "parties": 8,
+    "size": 64,
+    "mode": "intersection",
+    "seed": 1,
+    "profiles": [
+      "optimized",
+      "baseline",
+      "parallel",
+      "precomputed"
+    ]
+  },
+  {
+    "parties": 3,
+    "size": 1024,
+    "mode": "difference",
+    "seed": 0,
+    "profiles": [
+      "parallel",
+      "baseline",
+      "optimized",
+      "precomputed"
+    ]
+  },
+  {
+    "parties": 3,
+    "size": 256,
+    "mode": "difference",
+    "seed": 0,
+    "profiles": [
+      "parallel",
+      "optimized",
+      "baseline",
+      "precomputed"
+    ]
+  },
+  {
+    "parties": 8,
+    "size": 256,
+    "mode": "difference",
+    "seed": 0,
+    "profiles": [
+      "baseline",
+      "parallel",
+      "precomputed",
+      "optimized"
+    ]
+  },
+  {
+    "parties": 3,
+    "size": 1024,
+    "mode": "difference",
+    "seed": 2,
+    "profiles": [
+      "baseline",
+      "optimized",
+      "precomputed",
+      "parallel"
+    ]
+  },
+  {
+    "parties": 5,
+    "size": 64,
+    "mode": "intersection",
+    "seed": 0,
+    "profiles": [
+      "baseline",
+      "precomputed",
+      "parallel",
+      "optimized"
+    ]
+  },
+  {
+    "parties": 5,
+    "size": 1024,
+    "mode": "intersection",
+    "seed": 4,
+    "profiles": [
+      "baseline",
+      "parallel",
+      "optimized",
+      "precomputed"
+    ]
+  },
+  {
+    "parties": 5,
+    "size": 256,
+    "mode": "difference",
+    "seed": 1,
+    "profiles": [
+      "optimized",
+      "precomputed",
+      "baseline",
+      "parallel"
+    ]
+  },
+  {
+    "parties": 8,
+    "size": 1024,
+    "mode": "difference",
+    "seed": 1,
+    "profiles": [
+      "parallel",
+      "precomputed",
+      "baseline",
+      "optimized"
+    ]
+  },
+  {
+    "parties": 3,
+    "size": 64,
+    "mode": "difference",
+    "seed": 0,
+    "profiles": [
+      "parallel",
+      "optimized",
+      "baseline",
+      "precomputed"
+    ]
+  },
+  {
+    "parties": 3,
+    "size": 1024,
+    "mode": "intersection",
+    "seed": 2,
+    "profiles": [
+      "precomputed",
+      "optimized",
+      "parallel",
+      "baseline"
+    ]
+  },
+  {
+    "parties": 3,
+    "size": 64,
+    "mode": "intersection",
+    "seed": 1,
+    "profiles": [
+      "baseline",
+      "precomputed",
+      "optimized",
+      "parallel"
+    ]
+  },
+  {
+    "parties": 3,
+    "size": 64,
+    "mode": "difference",
+    "seed": 3,
+    "profiles": [
+      "baseline",
+      "parallel",
+      "optimized",
+      "precomputed"
+    ]
+  },
+  {
+    "parties": 5,
+    "size": 256,
+    "mode": "intersection",
+    "seed": 2,
+    "profiles": [
+      "precomputed",
+      "parallel",
+      "baseline",
+      "optimized"
+    ]
+  },
+  {
+    "parties": 8,
+    "size": 256,
+    "mode": "intersection",
+    "seed": 4,
+    "profiles": [
+      "optimized",
+      "baseline",
+      "precomputed",
+      "parallel"
+    ]
+  },
+  {
+    "parties": 3,
+    "size": 256,
+    "mode": "intersection",
+    "seed": 0,
+    "profiles": [
+      "precomputed",
+      "baseline",
+      "parallel",
+      "optimized"
+    ]
+  },
+  {
+    "parties": 3,
+    "size": 1024,
+    "mode": "difference",
+    "seed": 3,
+    "profiles": [
+      "parallel",
+      "optimized",
+      "baseline",
+      "precomputed"
+    ]
+  },
+  {
+    "parties": 8,
+    "size": 256,
+    "mode": "intersection",
+    "seed": 2,
+    "profiles": [
+      "precomputed",
+      "parallel",
+      "baseline",
+      "optimized"
+    ]
+  },
+  {
+    "parties": 5,
+    "size": 1024,
+    "mode": "difference",
+    "seed": 3,
+    "profiles": [
+      "optimized",
+      "precomputed",
+      "baseline",
+      "parallel"
+    ]
+  },
+  {
+    "parties": 5,
+    "size": 256,
+    "mode": "intersection",
+    "seed": 1,
+    "profiles": [
+      "optimized",
+      "precomputed",
+      "parallel",
+      "baseline"
+    ]
+  },
+  {
+    "parties": 3,
+    "size": 64,
+    "mode": "intersection",
+    "seed": 2,
+    "profiles": [
+      "parallel",
+      "baseline",
+      "precomputed",
+      "optimized"
+    ]
+  },
+  {
+    "parties": 3,
+    "size": 1024,
+    "mode": "intersection",
+    "seed": 3,
+    "profiles": [
+      "baseline",
+      "precomputed",
+      "parallel",
+      "optimized"
+    ]
+  },
+  {
+    "parties": 5,
+    "size": 1024,
+    "mode": "intersection",
+    "seed": 0,
+    "profiles": [
+      "baseline",
+      "parallel",
+      "precomputed",
+      "optimized"
+    ]
+  },
+  {
+    "parties": 3,
+    "size": 1024,
+    "mode": "intersection",
+    "seed": 4,
+    "profiles": [
+      "optimized",
+      "precomputed",
+      "parallel",
+      "baseline"
+    ]
+  },
+  {
+    "parties": 5,
+    "size": 64,
+    "mode": "intersection",
+    "seed": 3,
+    "profiles": [
+      "precomputed",
+      "parallel",
+      "optimized",
+      "baseline"
+    ]
+  },
+  {
+    "parties": 3,
+    "size": 256,
+    "mode": "intersection",
+    "seed": 3,
+    "profiles": [
+      "parallel",
+      "precomputed",
+      "optimized",
+      "baseline"
+    ]
+  },
+  {
+    "parties": 5,
+    "size": 64,
+    "mode": "difference",
+    "seed": 3,
+    "profiles": [
+      "parallel",
+      "optimized",
+      "baseline",
+      "precomputed"
+    ]
+  },
+  {
+    "parties": 3,
+    "size": 256,
+    "mode": "intersection",
+    "seed": 4,
+    "profiles": [
+      "baseline",
+      "precomputed",
+      "optimized",
+      "parallel"
+    ]
+  },
+  {
+    "parties": 3,
+    "size": 1024,
+    "mode": "difference",
+    "seed": 4,
+    "profiles": [
+      "parallel",
+      "precomputed",
+      "baseline",
+      "optimized"
+    ]
+  },
+  {
+    "parties": 8,
+    "size": 256,
+    "mode": "difference",
+    "seed": 1,
+    "profiles": [
+      "parallel",
+      "optimized",
+      "baseline",
+      "precomputed"
+    ]
+  },
+  {
+    "parties": 8,
+    "size": 1024,
+    "mode": "intersection",
+    "seed": 4,
+    "profiles": [
+      "precomputed",
+      "parallel",
+      "optimized",
+      "baseline"
+    ]
+  },
+  {
+    "parties": 3,
+    "size": 64,
+    "mode": "intersection",
+    "seed": 3,
+    "profiles": [
+      "precomputed",
+      "optimized",
+      "parallel",
+      "baseline"
+    ]
+  },
+  {
+    "parties": 8,
+    "size": 1024,
+    "mode": "difference",
+    "seed": 2,
+    "profiles": [
+      "baseline",
+      "optimized",
+      "parallel",
+      "precomputed"
+    ]
+  },
+  {
+    "parties": 5,
+    "size": 1024,
+    "mode": "difference",
+    "seed": 2,
+    "profiles": [
+      "precomputed",
+      "optimized",
+      "parallel",
+      "baseline"
+    ]
+  },
+  {
+    "parties": 5,
+    "size": 64,
+    "mode": "difference",
+    "seed": 1,
+    "profiles": [
+      "precomputed",
+      "optimized",
+      "baseline",
+      "parallel"
+    ]
+  },
+  {
+    "parties": 5,
+    "size": 256,
+    "mode": "difference",
+    "seed": 0,
+    "profiles": [
+      "parallel",
+      "optimized",
+      "precomputed",
+      "baseline"
+    ]
+  },
+  {
+    "parties": 5,
+    "size": 256,
+    "mode": "difference",
+    "seed": 3,
+    "profiles": [
+      "optimized",
+      "baseline",
+      "precomputed",
+      "parallel"
+    ]
+  },
+  {
+    "parties": 8,
+    "size": 64,
+    "mode": "difference",
+    "seed": 3,
+    "profiles": [
+      "optimized",
+      "parallel",
+      "baseline",
+      "precomputed"
+    ]
+  },
+  {
+    "parties": 8,
+    "size": 64,
+    "mode": "difference",
+    "seed": 1,
+    "profiles": [
+      "precomputed",
+      "optimized",
+      "baseline",
+      "parallel"
+    ]
+  },
+  {
+    "parties": 5,
+    "size": 64,
+    "mode": "intersection",
+    "seed": 4,
+    "profiles": [
+      "parallel",
+      "precomputed",
+      "baseline",
+      "optimized"
+    ]
+  },
+  {
+    "parties": 3,
+    "size": 256,
+    "mode": "intersection",
+    "seed": 2,
+    "profiles": [
+      "parallel",
+      "precomputed",
+      "optimized",
+      "baseline"
+    ]
+  },
+  {
+    "parties": 5,
+    "size": 64,
+    "mode": "intersection",
+    "seed": 1,
+    "profiles": [
+      "precomputed",
+      "parallel",
+      "baseline",
+      "optimized"
+    ]
+  },
+  {
+    "parties": 8,
+    "size": 1024,
+    "mode": "difference",
+    "seed": 3,
+    "profiles": [
+      "precomputed",
+      "optimized",
+      "baseline",
+      "parallel"
+    ]
+  },
+  {
+    "parties": 3,
+    "size": 256,
+    "mode": "difference",
+    "seed": 3,
+    "profiles": [
+      "parallel",
+      "optimized",
+      "baseline",
+      "precomputed"
+    ]
+  },
+  {
+    "parties": 3,
+    "size": 256,
+    "mode": "difference",
+    "seed": 1,
+    "profiles": [
+      "optimized",
+      "baseline",
+      "parallel",
+      "precomputed"
+    ]
+  },
+  {
+    "parties": 5,
+    "size": 256,
+    "mode": "intersection",
+    "seed": 4,
+    "profiles": [
+      "parallel",
+      "baseline",
+      "optimized",
+      "precomputed"
+    ]
+  },
+  {
+    "parties": 3,
+    "size": 256,
+    "mode": "difference",
+    "seed": 2,
+    "profiles": [
+      "parallel",
+      "baseline",
+      "optimized",
+      "precomputed"
+    ]
+  },
+  {
+    "parties": 8,
+    "size": 64,
+    "mode": "difference",
+    "seed": 4,
+    "profiles": [
+      "precomputed",
+      "baseline",
+      "optimized",
+      "parallel"
+    ]
+  },
+  {
+    "parties": 5,
+    "size": 1024,
+    "mode": "difference",
+    "seed": 0,
+    "profiles": [
+      "baseline",
+      "optimized",
+      "parallel",
+      "precomputed"
+    ]
+  },
+  {
+    "parties": 3,
+    "size": 64,
+    "mode": "intersection",
+    "seed": 4,
+    "profiles": [
+      "optimized",
+      "parallel",
+      "precomputed",
+      "baseline"
+    ]
+  },
+  {
+    "parties": 5,
+    "size": 256,
+    "mode": "intersection",
+    "seed": 0,
+    "profiles": [
+      "precomputed",
+      "optimized",
+      "baseline",
+      "parallel"
+    ]
+  },
+  {
+    "parties": 5,
+    "size": 1024,
+    "mode": "intersection",
+    "seed": 2,
+    "profiles": [
+      "optimized",
+      "baseline",
+      "precomputed",
+      "parallel"
+    ]
+  },
+  {
+    "parties": 5,
+    "size": 64,
+    "mode": "difference",
+    "seed": 4,
+    "profiles": [
+      "parallel",
+      "optimized",
+      "precomputed",
+      "baseline"
+    ]
+  },
+  {
+    "parties": 8,
+    "size": 64,
+    "mode": "intersection",
+    "seed": 4,
+    "profiles": [
+      "parallel",
+      "baseline",
+      "optimized",
+      "precomputed"
+    ]
+  },
+  {
+    "parties": 5,
+    "size": 1024,
+    "mode": "difference",
+    "seed": 4,
+    "profiles": [
+      "parallel",
+      "optimized",
+      "baseline",
+      "precomputed"
+    ]
+  },
+  {
+    "parties": 3,
+    "size": 64,
+    "mode": "difference",
+    "seed": 1,
+    "profiles": [
+      "precomputed",
+      "parallel",
+      "optimized",
+      "baseline"
+    ]
+  },
+  {
+    "parties": 8,
+    "size": 256,
+    "mode": "difference",
+    "seed": 2,
+    "profiles": [
+      "baseline",
+      "parallel",
+      "optimized",
+      "precomputed"
+    ]
+  },
+  {
+    "parties": 3,
+    "size": 64,
+    "mode": "difference",
+    "seed": 2,
+    "profiles": [
+      "optimized",
+      "parallel",
+      "baseline",
+      "precomputed"
+    ]
+  },
+  {
+    "parties": 5,
+    "size": 64,
+    "mode": "intersection",
+    "seed": 2,
+    "profiles": [
+      "baseline",
+      "precomputed",
+      "optimized",
+      "parallel"
+    ]
+  },
+  {
+    "parties": 8,
+    "size": 256,
+    "mode": "difference",
+    "seed": 3,
+    "profiles": [
+      "baseline",
+      "optimized",
+      "parallel",
+      "precomputed"
+    ]
+  },
+  {
+    "parties": 3,
+    "size": 1024,
+    "mode": "intersection",
+    "seed": 0,
+    "profiles": [
+      "precomputed",
+      "baseline",
+      "optimized",
+      "parallel"
+    ]
+  },
+  {
+    "parties": 8,
+    "size": 64,
+    "mode": "intersection",
+    "seed": 0,
+    "profiles": [
+      "baseline",
+      "precomputed",
+      "parallel",
+      "optimized"
+    ]
+  },
+  {
+    "parties": 8,
+    "size": 64,
+    "mode": "intersection",
+    "seed": 3,
+    "profiles": [
+      "baseline",
+      "parallel",
+      "optimized",
+      "precomputed"
+    ]
+  },
+  {
+    "parties": 8,
+    "size": 1024,
+    "mode": "intersection",
+    "seed": 0,
+    "profiles": [
+      "optimized",
+      "precomputed",
+      "baseline",
+      "parallel"
+    ]
+  },
+  {
+    "parties": 8,
+    "size": 64,
+    "mode": "difference",
+    "seed": 2,
+    "profiles": [
+      "optimized",
+      "parallel",
+      "precomputed",
+      "baseline"
+    ]
+  },
+  {
+    "parties": 8,
+    "size": 256,
+    "mode": "intersection",
+    "seed": 0,
+    "profiles": [
+      "parallel",
+      "optimized",
+      "precomputed",
+      "baseline"
+    ]
+  },
+  {
+    "parties": 3,
+    "size": 1024,
+    "mode": "difference",
+    "seed": 1,
+    "profiles": [
+      "baseline",
+      "precomputed",
+      "parallel",
+      "optimized"
+    ]
+  },
+  {
+    "parties": 5,
+    "size": 1024,
+    "mode": "difference",
+    "seed": 1,
+    "profiles": [
+      "parallel",
+      "baseline",
+      "precomputed",
+      "optimized"
+    ]
+  },
+  {
+    "parties": 3,
+    "size": 64,
+    "mode": "difference",
+    "seed": 4,
+    "profiles": [
+      "optimized",
+      "baseline",
+      "parallel",
+      "precomputed"
+    ]
+  }
+]

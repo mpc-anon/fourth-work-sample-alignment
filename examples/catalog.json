@@ -1,0 +1,22 @@
+{
+  "entries": [
+    {
+      "name": "Readable four-party example",
+      "guide": "examples/readable-demo/README.md",
+      "records": "evidence/optimization-20261216/reader-quick",
+      "executions": 4
+    },
+    {
+      "name": "Four-profile optimization study",
+      "guide": "docs/RESULTS.md",
+      "records": "evidence/optimization-20261216",
+      "executions": 660
+    },
+    {
+      "name": "Previous native pilot",
+      "guide": "evidence/provenance.json",
+      "records": "evidence/native-20261216",
+      "executions": 110
+    }
+  ]
+}

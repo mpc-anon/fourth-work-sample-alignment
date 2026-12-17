@@ -1,12 +1,12 @@
 {
-  "status": "optimization-validation-pending",
+  "status": "optimization-and-reader-workflow-verified",
   "reference_commits": {
     "three-party-sample-alignment": "5ccb2ea",
     "PUPSI": "cb28f29"
   },
   "backend": "literal-real-crypto",
   "output_reconstruction": "GMW-isZero-v1",
-  "native_experiments_verified": false,
+  "native_experiments_verified": true,
   "volepsi": {
     "repository": "https://github.com/Visa-Research/volepsi",
     "commit": "ec76012ed516e25d3f460af9b8680e1140a5d491"
@@ -40,13 +40,45 @@
     "sha256": "ae489465c7eb339a8accd0ee7e677003fe06119ded95d2f9e9b3af0f5cf6ff03",
     "language": "English"
   },
-  "native_executions": 110,
-  "native_boundary_and_chunking_executions": 56,
-  "pilot_executions": 54,
+  "native_executions": 660,
   "all_outputs_exact": true,
   "all_traffic_balanced": true,
-  "recorded_source_commit": "a3fe620c1dd12e64e40a4338dbf68490ab116aa3",
-  "ci_run_url": "https://github.com/mpc-anon/fourth-work-sample-alignment/actions/runs/49738763929",
+  "recorded_source_commit": "cfcdd745bd893f6902d974fa2ea040d6b64c96d6",
+  "ci_run_url": "https://github.com/mpc-anon/fourth-work-sample-alignment/actions/runs/49826001660",
   "previous_verified_native_runs": 110,
-  "previous_verified_binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb"
+  "previous_verified_binary_sha256": "d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb",
+  "boundary_and_chunking_executions": 296,
+  "reader_acceptance_executions": 4,
+  "matched_timing_executions": 360,
+  "unittest_methods": 11,
+  "binary_sha256": "f3f41107191b1b20d432e8d830628f5667acc58dceae7e4ff212b39625365c39",
+  "profiles": [
+    "baseline",
+    "parallel",
+    "precomputed",
+    "optimized"
+  ],
+  "optimization_aggregate": {
+    "parallel": {
+      "paired_geomean_speedup": 1.2557553411409001,
+      "paired_median_speedup": 1.1834413716320906,
+      "pairs": 90,
+      "minimum_paired_speedup": 0.7949845813134951,
+      "maximum_paired_speedup": 1.7310566116765014
+    },
+    "precomputed": {
+      "paired_geomean_speedup": 1.2640351383820463,
+      "paired_median_speedup": 1.188950104395501,
+      "pairs": 90,
+      "minimum_paired_speedup": 0.757009209775186,
+      "maximum_paired_speedup": 1.7590839727947436
+    },
+    "optimized": {
+      "paired_geomean_speedup": 1.3703664051441484,
+      "paired_median_speedup": 1.2240362314373208,
+      "pairs": 90,
+      "minimum_paired_speedup": 0.9665008543594851,
+      "maximum_paired_speedup": 2.245733768200726
+    }
+  }
 }

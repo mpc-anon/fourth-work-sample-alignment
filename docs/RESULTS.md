@@ -1,40 +1,71 @@
-# Recorded native execution results
+# Optimization results
 
-Verified source commit: `a3fe620c1dd12e64e40a4338dbf68490ab116aa3`.
+The [verified Docker run](https://github.com/mpc-anon/fourth-work-sample-alignment/actions/runs/49826001660) completed the reader example, all native boundary tests and the four-profile comparison. Independent verification of the downloaded archive found **660 exact outputs and balanced traffic in every run**. The archive digest matches GitHub's recorded digest.
 
-[Successful Docker/CI execution](https://github.com/mpc-anon/fourth-work-sample-alignment/actions/runs/49738763929) produced 110 native protocol executions: 56 boundary/chunking runs and 54 pilot timing runs. Independent verification checked exact output sets, duplicate freedom, input/output SHA256 fingerprints and aggregate socket-byte conservation for all 110 records. All checks passed. The eight unittest methods passed without skips.
+| Part of the check | Native executions |
+|---|---:|
+| Reader quick check | 4 |
+| Boundaries and chunking | 296 |
+| Matched-input timing study | 360 |
+| Total | 660 |
 
-Pilot timings use three independently randomized executions per configuration, with 3, 4 or 5 colocated parties and 16, 64 or 256 identifiers per party. All roles request two threads. These are small-scale measurements of the literal batching profile; they do not establish the manuscript's linear complexity or a speedup over named baselines.
+## What changed in elapsed time
 
-| Parties | Identifiers/party | Query | Mean core time (s) | Sample SD (s) | Mean sent MiB |
-|---|---|---|---|---|---|
-| 3 | 16 | intersection | 0.031665 | 0.001281 | 0.667 |
-| 3 | 16 | difference | 0.055319 | 0.002644 | 0.746 |
-| 3 | 64 | intersection | 0.034245 | 0.000278 | 0.823 |
-| 3 | 64 | difference | 0.054895 | 0.001078 | 0.902 |
-| 3 | 256 | intersection | 0.062948 | 0.001426 | 3.383 |
-| 3 | 256 | difference | 0.089812 | 0.001542 | 3.477 |
-| 4 | 16 | intersection | 0.032174 | 0.000924 | 0.668 |
-| 4 | 16 | difference | 0.053447 | 0.000998 | 0.747 |
-| 4 | 64 | intersection | 0.033725 | 0.000693 | 0.826 |
-| 4 | 64 | difference | 0.057522 | 0.001409 | 0.905 |
-| 4 | 256 | intersection | 0.066686 | 0.001758 | 3.390 |
-| 4 | 256 | difference | 0.094692 | 0.000747 | 3.484 |
-| 5 | 16 | intersection | 0.034525 | 0.001321 | 0.669 |
-| 5 | 16 | difference | 0.068608 | 0.018218 | 0.748 |
-| 5 | 64 | intersection | 0.034836 | 0.000661 | 0.828 |
-| 5 | 64 | difference | 0.057066 | 0.001820 | 0.907 |
-| 5 | 256 | intersection | 0.067786 | 0.001048 | 3.397 |
-| 5 | 256 | difference | 0.091728 | 0.002779 | 3.490 |
+The timing study uses three party counts (3, 5, 8), three sizes per party (64, 256, 1024), both queries and five repetitions. Profile order is randomized within matched-input blocks. Each run starts fresh native processes and fresh cryptographic state.
 
-Core time is the maximum role duration after channel setup, including correlated preprocessing, base OTs, predicate evaluation, secure reconstruction and completion barriers. It is not a pure online-only measurement. The runner uses a GitHub-hosted Ubuntu Linux environment and unshaped loopback TCP. The CPU model was not recorded, so the measurements should not be used for matched-hardware comparisons.
+| Profile | Geometric mean of paired speedups | Median paired speedup |
+|---|---:|---:|
+| parallel | 1.256x | 1.183x |
+| precomputed | 1.264x | 1.189x |
+| optimized | 1.370x | 1.224x |
 
-Native binary SHA256: `d43a5656af8cff3063e1a716e987621a194c6e8ad86a4bb28f306a7d26c89ecb`.
+A speedup is baseline core time divided by profile core time. These aggregate values cover the 90 matched blocks in this grid, not every possible workload. Some small cases were slower. For intersection, the parallel and precomputed profiles run the same path; their timing difference is measurement variation.
 
-Downloaded artifact digest: `sha256:a2be4f13578a521a876da31e548dcfda7e26700d0783155eaee2fd2342fbadd8`.
+The host reports **AMD EPYC 9V45 96-Core Processor**, with **4 logical CPUs available**. Every primitive requests two workers. Parallel branches can have several primitives active at once, so the study measures scheduling on this host rather than a fixed global thread budget.
 
-The source archives, full synthetic inputs, role logs, raw per-run records, summaries and independent verification output are retained under `evidence/`. Recheck them with:
+## Baseline and optimized by case
 
-```sh
-python scripts/verify_evidence.py evidence/native-20261216 --expected-runs 110
+Times are mean core seconds across five repetitions. The paired speedup uses the geometric mean of the five matched ratios. Sample SDs, bootstrap intervals, memory and communication are in the linked full summary.
+
+| Parties | Size/party | Query | Baseline (s) | Optimized (s) | Paired speedup |
+|---|---:|---|---:|---:|---:|
+| 3 | 64 | intersection | 0.03482 | 0.02849 | 1.223x |
+| 3 | 64 | difference | 0.05608 | 0.04814 | 1.166x |
+| 3 | 256 | intersection | 0.06471 | 0.05081 | 1.274x |
+| 3 | 256 | difference | 0.09493 | 0.07817 | 1.214x |
+| 3 | 1024 | intersection | 0.67546 | 0.33969 | 1.988x |
+| 3 | 1024 | difference | 0.73224 | 0.38867 | 1.884x |
+| 5 | 64 | intersection | 0.03650 | 0.03262 | 1.119x |
+| 5 | 64 | difference | 0.05710 | 0.05252 | 1.087x |
+| 5 | 256 | intersection | 0.06733 | 0.05459 | 1.236x |
+| 5 | 256 | difference | 0.09414 | 0.07759 | 1.213x |
+| 5 | 1024 | intersection | 0.68147 | 0.34979 | 1.948x |
+| 5 | 1024 | difference | 0.72249 | 0.39135 | 1.846x |
+| 8 | 64 | intersection | 0.03754 | 0.03592 | 1.046x |
+| 8 | 64 | difference | 0.05948 | 0.05596 | 1.065x |
+| 8 | 256 | intersection | 0.07041 | 0.05945 | 1.186x |
+| 8 | 256 | difference | 0.09447 | 0.08483 | 1.115x |
+| 8 | 1024 | intersection | 0.69956 | 0.35390 | 1.975x |
+| 8 | 1024 | difference | 0.73608 | 0.39966 | 1.842x |
+
+Core time includes fresh primitive setup, correlated OKVS work, all predicate computation, ROT preparation/correction, reconstruction and completion barriers. Connection setup is reported separately and is included in wall time. Phase intervals overlap and must not be added together. The transport is unshaped localhost TCP.
+
+The literal programming backend still has quadratic work in the sender/candidate product. These measurements do not establish the manuscript's assumed linear batching bound, LAN/WAN performance or a matched comparison with another library.
+
+## Inspect the records
+
+- [Full timing summary (CSV)](../evidence/optimization-20261216/optimization/summary.csv)
+- [Full timing summary (JSON)](../evidence/optimization-20261216/optimization/summary.json)
+- [Randomized run order](../evidence/optimization-20261216/optimization/run-order.json)
+- [Reader acceptance verdict](../evidence/optimization-20261216/reader-quick/complete.json)
+- [Native test log](../evidence/optimization-20261216/native-tests.log)
+- [Independent record verification](../evidence/optimization-verification.json)
+- [Source, binary and archive provenance](../evidence/optimization-provenance.json)
+
+Run the stored-record check after building the image:
+
+```powershell
+docker run --rm --mount "type=bind,source=$($PWD.Path)/evidence,target=/evidence,readonly" fourth-align:research scripts/verify_evidence.py /evidence/optimization-20261216 --expected-runs 660
 ```
+
+The earlier 110-run pilot is retained in `evidence/native-20261216` with its own provenance. It belongs to the preceding revision and is not included in the optimization ratios above.

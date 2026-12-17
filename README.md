@@ -9,6 +9,9 @@ Each party is a separate C++ process. P1 receives the result. The Python
 runner prepares synthetic data, starts the parties and checks their output
 after they finish. The native code uses Baxos, RsOPPRF, GMW and IKNP ROT.
 
+The reader check and all four profiles passed Docker validation. The
+[published collection](docs/RESULTS.md) contains 660 verified native executions.
+
 ## Start here
 
 | If you want to... | Read |

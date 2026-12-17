@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "native_executions": 4,
+  "parties": 4,
+  "identifiers_per_party": 8,
+  "expected_output_count_per_query": 2,
+  "results": [
+    {
+      "profile": "baseline",
+      "mode": "intersection",
+      "correct": true,
+      "actual_count": 2
+    },
+    {
+      "profile": "baseline",
+      "mode": "difference",
+      "correct": true,
+      "actual_count": 2
+    },
+    {
+      "profile": "optimized",
+      "mode": "intersection",
+      "correct": true,
+      "actual_count": 2
+    },
+    {
+      "profile": "optimized",
+      "mode": "difference",
+      "correct": true,
+      "actual_count": 2
+    }
+  ]
+}

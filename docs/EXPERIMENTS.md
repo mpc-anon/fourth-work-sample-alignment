@@ -1,11 +1,42 @@
-# Experiment design
+# Experiment entry points
 
-Run correctness before timing. Native integration checks cover m=3,4,5, both queries and nine overlap/empty/unequal configurations, plus small chunk limits. A separate Python oracle runs only after native roles exit and verifies exact output, duplicate freedom and byte conservation.
+Use [SETUP.md](SETUP.md) for commands and [RESULTS.md](RESULTS.md) for the
+published measurements. These entry points serve different purposes:
 
-The timing default is m in {3,4,5}, size in {16,64,256}, both modes and three independently randomized executions per configuration. Public dataset seeds control synthetic identifiers only. OS entropy seeds every cryptographic role. Record mean, sample standard deviation and median. Three repetitions provide pilot measurements, not strong publication confidence; expand repetitions and report hardware before drawing performance conclusions.
+| Entry point | What it runs |
+|---|---|
+| `scripts/reader_check.py` | Four tiny acceptance runs with expected outputs |
+| `python -m unittest discover -s tests -v` | Unit methods and 296 native boundary/chunking runs |
+| `python -m alignbench.run` | One configurable native execution |
+| `python -m alignbench.suite` | Repeated runs of one selected profile |
+| `python -m alignbench.ablation` | Four profiles on matched inputs in randomized order |
+| `scripts/verify_evidence.py` | Read-only audit of saved execution records |
 
-`core_seconds` is the slowest role's interval after channel setup, including public setup, correlated preprocessing, OT setup, all online work and completion barriers. `wall_seconds` additionally includes process launch. Phase intervals are local elapsed times and may include waits, so phases from different roles must not be summed into a claimed wall time. Peak RSS is per-role maximum, not total concurrent memory. `sent_bytes` is summed application-level transmitted bytes and is checked against aggregate received bytes.
+The optimization study uses m in {3,5,8}, n in {64,256,1024}, both queries,
+four profiles and five repetitions: 360 timed executions. Each matched block
+uses the same input fingerprints in all profiles. Dataset seeds are public;
+cryptographic coins come from fresh OS entropy.
 
-No reference-project execution is relabeled as a fourth-work result. Native evidence from the successful Docker CI execution is retained under evidence/native-20261216; all 110 outputs and traffic records were independently verified. LAN/WAN shaping, large datasets, optimized linear batching, baseline implementations and the revised protocol's full proof remain future work.
+The native boundary tests cover m in {3,4,5,8}, all nine configured dataset
+cases and both queries in every profile. Small chunk limits add eight runs.
+CI retains these records through ALIGN_TEST_RECORDS rather than deleting the
+temporary directories at the end of the tests.
 
-Set ALIGN_TEST_RECORDS to retain all 56 boundary/chunking executions. CI does this under results/correctness and records 54 additional timing executions at sizes 16, 64 and 256. The offline_local and refresh_aggregate_local phases are local subintervals of correlated_okvs; they are not additive across roles and do not imply an independently reusable offline service.
+## Read the counters
+
+`core_seconds` is the slowest role's duration after channel setup. It includes
+fresh OKVS work, primitive/base-OT setup, all predicate work, reconstruction
+and completion barriers. `wall_seconds` also includes process launch and
+channel setup. Phase intervals are local elapsed times, may include waiting,
+and may overlap. Adding them across roles or branches overcounts work.
+
+`sent_bytes` sums application-level transmitted bytes once. The runner checks
+that this equals all roles' received bytes. TCP/IP headers are outside this
+counter. Peak RSS is the largest per-role maximum, not total concurrent RAM.
+The configuration records the source/binary fingerprints, CPU model and
+available CPUs, listener interval and system ephemeral ports.
+
+The current transport is unshaped loopback TCP. The profiles do not establish
+WAN performance, malicious security, a linear programming backend or matched
+external-baseline speedups. Those would require separate implementations or
+experiments rather than extrapolation from this collection.

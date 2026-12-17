@@ -1,0 +1,126 @@
+{
+  "correct": true,
+  "expected_count": 256,
+  "actual_count": 256,
+  "false_positives": 0,
+  "false_negatives": 0,
+  "wall_seconds": 0.7442706690000023,
+  "core_seconds": 0.726629498,
+  "sent_bytes": 48308874,
+  "received_bytes": 48308874,
+  "max_role_rss_kib": 48544,
+  "roles": [
+    {
+      "role": 1,
+      "mode": "difference",
+      "profile": "baseline",
+      "core_seconds": 0.726629498,
+      "total_seconds": 0.727983224,
+      "sent_bytes": 2488616,
+      "received_bytes": 45803842,
+      "connection_count": 2,
+      "peak_rss_kib": 44352,
+      "program_entries": 2097152,
+      "opprf_calls": 8,
+      "okvs_vector_bytes": 23504,
+      "phases": {
+        "connect": 0.001340487,
+        "offline_local": 0.000843962,
+        "correlated_okvs": 0.000857241,
+        "label_bopprf": 0.347547691,
+        "last_bssPMT": 0.331799413,
+        "last_ROT": 0.004106097,
+        "last_branch_join": 0.335920603,
+        "secure_reconstruction": 0.042096138
+      },
+      "output_count": 256
+    },
+    {
+      "role": 2,
+      "mode": "difference",
+      "profile": "baseline",
+      "core_seconds": 0.726532773,
+      "total_seconds": 0.72834933,
+      "sent_bytes": 22899813,
+      "received_bytes": 1264288,
+      "connection_count": 2,
+      "peak_rss_kib": 48508,
+      "program_entries": 1048576,
+      "opprf_calls": 4,
+      "okvs_vector_bytes": 23504,
+      "phases": {
+        "connect": 0.001802667,
+        "offline_local": 0.000772816,
+        "refresh_aggregate_local": 0.001204837,
+        "correlated_okvs": 0.002787703,
+        "label_bopprf": 0.342944205,
+        "last_branch_join": 7e-08,
+        "secure_reconstruction": 0.380368811
+      }
+    },
+    {
+      "role": 3,
+      "mode": "difference",
+      "profile": "baseline",
+      "core_seconds": 0.726604659,
+      "total_seconds": 0.72795273,
+      "sent_bytes": 22920445,
+      "received_bytes": 1240744,
+      "connection_count": 2,
+      "peak_rss_kib": 48544,
+      "program_entries": 1048576,
+      "opprf_calls": 4,
+      "okvs_vector_bytes": 0,
+      "phases": {
+        "connect": 0.001337025,
+        "correlated_okvs": 3.2e-07,
+        "label_bopprf": 1.171e-06,
+        "last_bssPMT": 0.680237259,
+        "last_ROT": 0.004080385,
+        "last_branch_join": 0.684331044,
+        "secure_reconstruction": 7.2562e-05
+      }
+    }
+  ],
+  "config": {
+    "listener_base_port": 12320,
+    "system_ephemeral_ports": [
+      32768,
+      60999
+    ],
+    "profile": "baseline",
+    "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+    "logical_cpus": 4,
+    "available_cpus": 4,
+    "parties": 3,
+    "sizes": [
+      1024,
+      1024,
+      1024
+    ],
+    "nominal_size": 1024,
+    "seed": 2,
+    "mode": "difference",
+    "case": "partial",
+    "threads": 2,
+    "cap": 262144,
+    "backend": "literal-batched-real-crypto",
+    "reconstruction": "GMW-isZero-v1",
+    "computational_bits": 128,
+    "field_bits": 128,
+    "primitive_ssp": 40,
+    "crypto_randomness": "OS entropy",
+    "network": "unshaped localhost TCP",
+    "binary_sha256": "f3f41107191b1b20d432e8d830628f5667acc58dceae7e4ff212b39625365c39",
+    "source_sha256": {},
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "input_sha256": {
+      "P1": "e31cc9e8f978f93322cda7adc78e569d63ef63cd5c5de22b7aac3072dd7ac91e",
+      "P2": "3cb3f726d438c241c982a2cc3d11f42903bc14df8a7e6b7e1002e71fcaee4fc2",
+      "P3": "f9df08697e22811925048cdc8717b14778d91f8c2658c620bb5c62d8376e6d08"
+    },
+    "accounting": "full fresh execution including base OTs; core excludes connection setup; no ideal oracles"
+  },
+  "output_sha256": "8b915aaa097d8963c48eb8787caba669ec33ddd2fe24b3c93ceb8025ac706f0f",
+  "traffic_balanced": true
+}

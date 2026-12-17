@@ -20,6 +20,11 @@ def main():
             links += 1
             if target and not (doc.parent / target).exists():
                 errors.append(f"{doc.relative_to(ROOT)}: {target}")
+    catalog = json.loads((ROOT / "examples/catalog.json").read_text(encoding="utf8"))
+    for entry in catalog["entries"]:
+        for key in ("guide", "records"):
+            if not (ROOT / entry[key]).exists():
+                errors.append("catalog path: " + entry[key])
     manifest = json.loads((ROOT / "manifest.json").read_text(encoding="utf8"))
     for name, digest in manifest["archives"].items():
         if hashlib.sha256((ROOT / "vendor" / name).read_bytes()).hexdigest() != digest:

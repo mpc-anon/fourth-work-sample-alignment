@@ -1,0 +1,41 @@
+{
+  "listener_base_port": 13029,
+  "system_ephemeral_ports": [
+    32768,
+    60999
+  ],
+  "profile": "parallel",
+  "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+  "logical_cpus": 4,
+  "available_cpus": 4,
+  "parties": 4,
+  "sizes": [
+    2,
+    4,
+    6,
+    8
+  ],
+  "nominal_size": 8,
+  "seed": 3,
+  "mode": "difference",
+  "case": "unequal",
+  "threads": 2,
+  "cap": 262144,
+  "backend": "literal-batched-real-crypto",
+  "reconstruction": "GMW-isZero-v1",
+  "computational_bits": 128,
+  "field_bits": 128,
+  "primitive_ssp": 40,
+  "crypto_randomness": "OS entropy",
+  "network": "unshaped localhost TCP",
+  "binary_sha256": "f3f41107191b1b20d432e8d830628f5667acc58dceae7e4ff212b39625365c39",
+  "source_sha256": {},
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "input_sha256": {
+    "P1": "b3539b3d9671c5e7db28e6813d4608e8c2aac619e1cfd596aeddb81bd43137e1",
+    "P2": "6f9e3b51b1b73ad15c5de4f8e7d1663770547cf211dbf14665299a665447969d",
+    "P3": "ad2690b9b93782c6ec47d17156b8a09a6710a362be1b481176fd1e6681dd492d",
+    "P4": "c2ac6febe942dd5dcefbe648977fbe8b42a0fb2eeb49dac04e6bb3011e9277ec"
+  },
+  "accounting": "full fresh execution including base OTs; core excludes connection setup; no ideal oracles"
+}

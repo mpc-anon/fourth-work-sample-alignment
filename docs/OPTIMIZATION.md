@@ -1,6 +1,8 @@
 # What the optimization profiles do
 
 The profiles share the same input sets, native primitives and output test.
+For intersection, `precomputed` follows the same path as `parallel`; the
+prepared ROT path is used only for difference queries.
 `baseline` is retained so each change can be measured in the same build.
 
 ## Independent predicates
