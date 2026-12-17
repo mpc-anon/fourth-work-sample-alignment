@@ -1,0 +1,28 @@
+{
+  "run": 49973574431,
+  "source_revision": "01aaf7fa2f1bf68384ad83ba927203987a0b0d8b",
+  "native_executions": 108,
+  "matched_blocks": 54,
+  "hosts": {
+    "intersection": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "difference": "INTEL(R) XEON(R) PLATINUM 8573C"
+  },
+  "core_geomean": 1.1488657244259937,
+  "wall_geomean": 1.224955366147787,
+  "core_min": 0.4844559271036771,
+  "core_max": 1.602011729625172,
+  "core_below_1": 11,
+  "core_by_party_count": {
+    "3": 1.414382226780278,
+    "5": 1.3461225543548558,
+    "10": 0.7964461679794017
+  },
+  "checks": [
+    "GitHub archive SHA-256",
+    "regenerated input fingerprints",
+    "native source fingerprints",
+    "exact reference output",
+    "role-level transport and timing",
+    "programming entries and connection count"
+  ]
+}

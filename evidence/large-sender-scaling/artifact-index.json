@@ -1,0 +1,42 @@
+[
+  {
+    "id": 17079723350,
+    "node_id": "MDg6QXJ0aWZhY3QxNzA3OTcyMzM1MA==",
+    "name": "large-sender-scaling-intersection",
+    "size_in_bytes": 394783,
+    "url": "https://api.github.com/repos/mpc-anon/fourth-work-sample-alignment/actions/artifacts/17079723350",
+    "archive_download_url": "https://api.github.com/repos/mpc-anon/fourth-work-sample-alignment/actions/artifacts/17079723350/zip",
+    "expired": false,
+    "digest": "sha256:cc973d997f4edd8cf3c6e779fdd6c9360348d2b4eb96dd581028aafc9e916266",
+    "created_at": "2026-12-17T04:22:50Z",
+    "updated_at": "2026-12-17T04:22:50Z",
+    "expires_at": "2027-03-17T04:10:44Z",
+    "workflow_run": {
+      "id": 49973574431,
+      "repository_id": 1498805622,
+      "head_repository_id": 1498805622,
+      "head_branch": "main",
+      "head_sha": "01aaf7fa2f1bf68384ad83ba927203987a0b0d8b"
+    }
+  },
+  {
+    "id": 17078984672,
+    "node_id": "MDg6QXJ0aWZhY3QxNzA3ODk4NDY3Mg==",
+    "name": "large-sender-scaling-difference",
+    "size_in_bytes": 398125,
+    "url": "https://api.github.com/repos/mpc-anon/fourth-work-sample-alignment/actions/artifacts/17078984672",
+    "archive_download_url": "https://api.github.com/repos/mpc-anon/fourth-work-sample-alignment/actions/artifacts/17078984672/zip",
+    "expired": false,
+    "digest": "sha256:cb51be2f05feb3a17ebe32f4c0ce4fed76a6eb2d9415cdc0139bba8a29d65d7a",
+    "created_at": "2026-12-17T04:23:22Z",
+    "updated_at": "2026-12-17T04:23:22Z",
+    "expires_at": "2027-03-17T04:10:44Z",
+    "workflow_run": {
+      "id": 49973574431,
+      "repository_id": 1498805622,
+      "head_repository_id": 1498805622,
+      "head_branch": "main",
+      "head_sha": "01aaf7fa2f1bf68384ad83ba927203987a0b0d8b"
+    }
+  }
+]

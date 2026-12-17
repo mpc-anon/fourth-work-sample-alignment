@@ -77,3 +77,7 @@ here. Dependency versions and archive hashes are in [manifest.json](manifest.jso
 ## Large unbalanced inputs
 
 The [large-sender pilot](docs/UNBALANCED.md) measures eight candidates against two sender sets of up to 1,048,576 identifiers. The pilot documentation links the workflow, summary and verified raw archives.
+
+## Large-sender scaling
+
+The [large-sender study](docs/LARGE-SENDER-SCALING.md) compares three, five and ten parties across sender sizes up to 1,048,576 identifiers. Its records include both execution profiles and both queries.
