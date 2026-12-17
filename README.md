@@ -73,3 +73,7 @@ wrappers and dependency patches come from the user-provided
 [three-party artifact](https://github.com/mpc-anon/three-party-sample-alignment)
 at `5ccb2ea`. The multi-party coordinator, profiles and runner are maintained
 here. Dependency versions and archive hashes are in [manifest.json](manifest.json).
+
+## Large unbalanced inputs
+
+The [large-sender pilot](docs/UNBALANCED.md) measures eight candidates against two sender sets of up to 1,048,576 identifiers. The pilot documentation links the workflow, summary and verified raw archives.

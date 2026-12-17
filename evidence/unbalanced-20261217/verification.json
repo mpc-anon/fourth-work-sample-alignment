@@ -1,0 +1,35 @@
+{
+  "run": "https://github.com/mpc-anon/fourth-work-sample-alignment/actions/runs/49968086402",
+  "workflow_revision": "fe36f235b560e6197afabd88b4c2f644f9ccde7e",
+  "verified_runs": 18,
+  "checks": [
+    "GitHub archive SHA-256",
+    "regenerated input SHA-256",
+    "native source SHA-256",
+    "independent reference outputs in candidate order",
+    "per-role transport balance",
+    "per-role core time"
+  ],
+  "hosts_by_query": {
+    "intersection": [
+      "Intel(R) Xeon(R) 6975P-C"
+    ],
+    "difference": [
+      "AMD EPYC 9V74 80-Core Processor"
+    ]
+  },
+  "artifacts": [
+    {
+      "id": 17076273793,
+      "name": "unbalanced-intersection",
+      "digest": "sha256:ba9a84a4034f5a7254f00b338a99dbc1a723f1b3b7c79f04b3986ba996647565",
+      "size_in_bytes": 42278
+    },
+    {
+      "id": 17075739987,
+      "name": "unbalanced-difference",
+      "digest": "sha256:c8c78f21d1038b3f6c76c8cff0c79decef92ff3cb9a9dc552f30ac1403867c72",
+      "size_in_bytes": 43640
+    }
+  ]
+}
