@@ -1,0 +1,82 @@
+name: Audit workload ablations
+on:
+  push:
+    paths: ['.github/workflows/audit-experiments.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [intersection, difference]
+        study: [profiles, candidates]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the published native implementation
+        run: docker build -t fourth-align:audit .
+      - name: Run paired experiments with five input seeds
+        env:
+          MODE: ${{ matrix.mode }}
+          STUDY: ${{ matrix.study }}
+        run: |
+          mkdir -p results
+          docker run --rm -i -v "$PWD/results:/results" -e MODE -e STUDY fourth-align:audit - <<'PY'
+          import itertools
+          import json
+          import os
+          import random
+          from pathlib import Path
+          import alignbench.run as harness
+          from alignbench.datasets import generate, oracle
+
+          mode, study = os.environ["MODE"], os.environ["STUDY"]
+          size_power = 18 if study == "profiles" else 16
+          size = 2**size_power
+          widths = (8,) if study == "profiles" else (8, 32, 128)
+          profiles = ("baseline", "parallel", "precomputed", "optimized") if study == "profiles" else ("baseline", "optimized")
+          blocks = list(itertools.product((3, 10), widths, range(1, 6)))
+          order = random.Random(10473)
+          order.shuffle(blocks)
+          root = Path("/results")
+          (root / "blocks.json").write_text(json.dumps(blocks) + "\n")
+          for m, width, seed in blocks:
+              sets = generate(m, size, seed, "partial")
+              pivot, last = set(sets[1]), set(sets[-1])
+              all_holders = [x for x in sets[0] if x in pivot and x in last][:2]
+              ordinary_only = [x for x in sets[0] if x in pivot and x not in last][:2]
+              recipient_only = [x for x in sets[0] if x not in pivot and x not in last][:width-4]
+              sets[0] = sorted(all_holders + ordinary_only + recipient_only)
+              del pivot, last
+              assert list(map(len, sets)) == [width] + [size] * (m-1)
+              assert len(oracle(sets, mode)) == 2
+              harness.generate = lambda *_: sets
+              schedule = list(profiles)
+              order.shuffle(schedule)
+              fingerprint = None
+              for profile in schedule:
+                  out = root / f"{study}-{mode}-m{m}-c{width}-n{size_power}-s{seed}-{profile}"
+                  print(out.name, flush=True)
+                  result = harness.run_case(out, m=m, n=size, seed=seed, mode=mode,
+                                            profile=profile, timeout=300)
+                  assert result["correct"] and result["traffic_balanced"]
+                  assert result["actual_count"] == result["expected_count"] == 2
+                  current = result["config"]["input_sha256"]
+                  assert fingerprint is None or fingerprint == current
+                  fingerprint = current
+                  for i in range(1, m+1):
+                      (out / f"P{i}.txt").unlink()
+          assert len(list(root.glob("*/result.json"))) == len(blocks)*len(profiles)
+          PY
+      - name: Preserve the native records
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: audit-${{ matrix.study }}-${{ matrix.mode }}
+          path: |
+            results/**/*.json
+            results/**/*.log
+            results/**/output.txt
